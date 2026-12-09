@@ -76,7 +76,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 100px}
 <div id="app" class="hide">
 <header><div class="bar">
 <div class="logo">Brand<i></i><small>CRM</small></div>
-<div style="display:flex;gap:8px"><a class="btn ghost sm" href="/" target="_blank" rel="noopener">Website</a><button class="btn ghost sm" id="logout" type="button">Sign out</button></div>
+<div style="display:flex;gap:8px"><button class="btn lime sm" id="alerts" type="button">Alerts</button><a class="btn ghost sm" href="/" target="_blank" rel="noopener">Website</a><button class="btn ghost sm" id="logout" type="button">Sign out</button></div>
 </div></header>
 <main>
 <h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:4px">Leads</h1>
@@ -113,6 +113,20 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 100px}
 </form>
 </div>
 
+<div class="dim hide" id="dim2">
+<div class="drawer">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Telegram alerts</h2><button class="btn ghost sm" type="button" id="close2">Close</button></div>
+<p style="margin:0">Get every new lead on your phone instantly.</p>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+<li>Open <a href="https://t.me/brandu_leads_bot" target="_blank" rel="noopener"><b>t.me/brandu_leads_bot</b></a> in Telegram</li>
+<li>Tap <b>Start</b> and send <b>hi</b></li>
+<li>Come back here and tap <b>Check again</b>, then <b>Connect</b> next to your name</li>
+</ol>
+<button class="btn ghost sm" id="tg-refresh" type="button" style="align-self:flex-start">Check again</button>
+<h3 style="font-size:18px;margin-top:8px">Waiting to connect</h3><div id="tg-wait" class="list"></div>
+<h3 style="font-size:18px;margin-top:8px">Getting alerts</h3><div id="tg-on" class="list"></div>
+<div class="err" id="tg-err" role="alert"></div>
+</div></div>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -197,6 +211,20 @@ $('#close').addEventListener('click', closeEdit);
 $('#dim').addEventListener('click', (e) => { if (e.target.id === 'dim') closeEdit(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEdit(); });
 $('#add').addEventListener('click', () => openEdit(null));
+async function loadTg() {
+  $('#tg-err').textContent = '';
+  try {
+    const j = await api('/api/admin/telegram');
+    const row = (c, btn) => el('div', { class: 'lead', style: 'padding:12px 14px' }, el('div', {}, el('b', {}, c.name || 'Telegram user')), btn);
+    $('#tg-wait').replaceChildren(...(j.waiting.length ? j.waiting.map((c) => row(c, el('button', { type: 'button', class: 'btn lime sm', onclick: async () => {
+      try { await api('/api/admin/telegram', { method: 'POST', body: JSON.stringify(c) }); loadTg(); } catch (e) { $('#tg-err').textContent = e.message; } } }, 'Connect'))) : [el('p', { style: 'margin:0;color:var(--muted)' }, 'Nobody yet. Send "hi" to the bot, then tap Check again.')]));
+    $('#tg-on').replaceChildren(...(j.connected.length ? j.connected.map((c) => row(c, el('button', { type: 'button', class: 'btn ghost sm', onclick: async () => {
+      await api('/api/admin/telegram?chat_id=' + encodeURIComponent(c.chat_id), { method: 'DELETE' }); loadTg(); } }, 'Stop'))) : [el('p', { style: 'margin:0;color:var(--muted)' }, 'No one is getting alerts yet.')]));
+  } catch (e) { $('#tg-err').textContent = e.message; }
+}
+$('#alerts').addEventListener('click', () => { $('#dim2').classList.remove('hide'); loadTg(); });
+$('#close2').addEventListener('click', () => $('#dim2').classList.add('hide'));
+$('#tg-refresh').addEventListener('click', loadTg);
 $('#q').addEventListener('input', render);
 $('#refresh').addEventListener('click', load);
 $('#csv').addEventListener('click', () => {

@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     'INSERT INTO leads (name, business, phone, email, link, service, source, page) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
   ).bind(name, clean(d.business, 160), phone, clean(d.email, 160), clean(d.link, 300), clean(d.service, 80),
     clean(d.source, 40) || 'website', clean(d.page, 200)).run();
-  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+  if (env.TELEGRAM_BOT_TOKEN) {
     const text = [
       '🔔 New BrandU lead',
       `Name: ${name}`,
@@ -23,10 +23,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
       '',
       'Open CRM: https://brandu.co.in/crm/',
     ].filter((x) => x !== null).join('\n');
-    waitUntil(fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
-    }).catch(() => {}));
+    waitUntil((async () => {
+      const { results } = await env.DB.prepare('SELECT chat_id FROM alert_chats').all();
+      await Promise.all(results.map((c) => fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: c.chat_id, text, disable_web_page_preview: true }),
+      })));
+    })().catch(() => {}));
   }
   return json({ ok: true });
 }
