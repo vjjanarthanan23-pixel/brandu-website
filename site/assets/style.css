@@ -115,7 +115,18 @@ a.card:hover,.card.hov:hover{transform:translateY(-8px);box-shadow:0 24px 48px r
 .step.ink{background:var(--ink);color:var(--paper)}.step.ink b{color:var(--lime)}.step.ink p{color:#C9C9C0}
 
 /* work */
-.shot{height:240px;display:flex;align-items:center;justify-content:center;font-size:14px;border-radius:28px 28px 0 0;margin:-32px -32px 8px}
+.shot{height:240px;overflow:hidden;border-radius:28px 28px 0 0;margin:-32px -32px 8px;background:#111}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .shot img{transform:scale(1.04)}
+.ybiz{position:relative;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(14,14,16,.12)}
+.ybar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--ink)}
+.ybar i{width:9px;height:9px;border-radius:50%;background:#3A3A36}
+.ybar span{margin-left:8px;flex:1;background:#2A2A27;color:#C9C9C0;border-radius:999px;padding:4px 12px;font-size:12px}
+.ybody{padding:18px;display:flex;flex-direction:column;gap:10px}
+.ybody b{display:block;height:12px;border-radius:6px;background:#E4E2DA}
+.ybody b:first-child{height:22px;background:var(--ink);width:85%}
+.ybody em{align-self:flex-start;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;background:var(--lime);padding:8px 14px;border-radius:999px}
+.yplus{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:2px dashed var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
 .work-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
 
 /* audit form */
