@@ -503,3 +503,79 @@ page('/blog/', 'Website, SEO & Google Maps Tips for Chennai Businesses | BrandU 
 <p class="lead">Straight answers on websites, Google Maps, SEO and AI search for Chennai and Tamil Nadu businesses.</p>
 <div class="row" style="margin-top:40px">{blog_cards}</div></section>''',
      None, [('/', 'Home'), ('/blog/', 'Blog')], '/blog/')
+
+# ---------------- INDUSTRY LANDING PAGES ----------------
+def industry(path, title, desc, eyebrow, h1, lead, quick, problems, solution_cards, flow, faqs, service, crumb):
+    prob = ''.join(f'<div class="card sr"><h3 style="font-size:22px">{t}</h3><p class="muted">{d}</p></div>' for t, d in problems)
+    sol = ''.join(f'<div class="card {cls} sr"><span class="tag">{tag}</span><h3>{t}</h3><p class="{"muted" if cls != "lime" else ""}">{d}</p></div>' for cls, tag, t, d in solution_cards)
+    fl = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in flow)
+    body = hero(eyebrow, h1, lead, quick, '<a class="btn btn-ink" href="#get-audit">Get a free audit →</a><a class="btn" data-wa="Hi BrandU, I want a website for my business." href="/free-website-audit/">WhatsApp us</a>')
+    body += f'''
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">Why you are losing customers today</h2>
+<div class="row">{prob}</div></div></section>
+<section class="sec dark"><div class="wrap">
+<p class="eyebrow">What we build for you</p>
+<h2 style="margin-bottom:32px;max-width:820px">Everything to turn searches into {dict(Clinics='patients').get(crumb, 'booked jobs')}.</h2>
+<div class="row">{sol}</div></div></section>
+<section class="sec"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">How a new customer reaches you</h2>
+<ol class="flow">{fl}</ol></div></section>
+<section class="sec dark" style="padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px"><h2 style="font-size:clamp(28px,3.6vw,46px)">Website from ₹15,000. Growth plan ₹60,000 per year.</h2>
+<p class="lead">Growth includes the website, 12 months of SEO, AEO and GEO, Google Maps work, and a lead CRM.</p></div>
+<a class="btn btn-lime" href="/#pricing">See full pricing</a></div></section>
+<div id="get-audit"></div>
+{WHY}
+{audit_block('Get a free audit for your business.', service)}
+{faq_html(faqs, 'Questions business owners ask')}'''
+    page(path, title, desc, body, [faq_schema(faqs), {"@type": "Service", "name": title.split(' | ')[0], "serviceType": "Website design and local SEO", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": ["Chennai", "Tamil Nadu"]}],
+         [('/', 'Home'), (path, crumb)], None)
+
+industry('/websites-for-clinics/',
+ 'Website & Google Maps SEO for Clinics in Chennai | BrandU',
+ 'Websites, online appointment booking and Google Maps SEO for dental, physio, skin and diagnostic clinics in Chennai and Tamil Nadu. Free clinic audit.',
+ 'For dental, physio, skin &amp; diagnostic clinics',
+ 'More patients from <span class="hl">Google</span>, not just walk-ins.',
+ 'Patients search "dentist near me" and book whoever looks trustworthy first. We build clinic websites with online appointment booking, and get your clinic into the Google Maps top results in your area.',
+ 'BrandU builds websites for clinics in Chennai: a fast mobile website with doctor profiles, treatments, online appointment requests and WhatsApp booking, plus Google Business Profile and local SEO so the clinic ranks on Google Maps for searches like "dentist near me". Clinic websites start at ₹15,000.',
+ [('Patients pick the clinic in the Maps top 3', 'Most "near me" searches end with a call to one of the first three clinics on Google Maps. If you are not there, patients never see you.'),
+  ('No website, or one that looks old', 'Patients check doctor qualifications, treatments and reviews before they book. A missing or outdated site loses that trust.'),
+  ('Enquiries get lost', 'Calls during consultations go unanswered and WhatsApp messages get buried. Every missed enquiry is a patient who books elsewhere.')],
+ [('', 'WEBSITE', 'Clinic website', 'Doctor profiles with qualifications, every treatment on its own page, clinic photos, timings, location map and tap-to-call.'),
+  ('lime', 'BOOKING', 'Appointment requests', 'Patients choose a treatment, date and time online or on WhatsApp. Requests land in your CRM with a follow-up reminder.'),
+  ('ink', 'GOOGLE MAPS', 'Local SEO', 'Google Business Profile optimisation, review collection, treatment and area pages, and schema so Google understands your clinic.')],
+ [('Search', 'A patient searches "dentist near me" or "physiotherapy Ambattur".'),
+  ('Find', 'Your clinic shows on Google Maps with good reviews and a website.'),
+  ('Trust', 'They see your doctors, treatments, photos and timings.'),
+  ('Book', 'They tap WhatsApp or request an appointment in one step.'),
+  ('Follow up', 'The request lands in your CRM, so the front desk calls back on time.')],
+ [("How much does a clinic website cost?", "A clinic website with doctor profiles, treatment pages and WhatsApp booking starts at ₹15,000 one-time with BrandU. The Growth plan at ₹60,000 per year adds 12 months of SEO, Google Maps work and a lead CRM."),
+  ("Can patients book appointments online?", "Yes. Patients can request an appointment by choosing a treatment, date and time, or book through WhatsApp. Requests go to your CRM so your front desk can confirm them."),
+  ("Will my clinic show up on Google Maps?", "We optimise your Google Business Profile, help you collect genuine patient reviews and build area pages. Clinics usually see Maps improvements within weeks, with competitive areas taking a few months."),
+  ("Do you follow medical advertising rules?", "Yes. We write factual content about your doctors and treatments without guaranteed-cure claims or misleading before-and-after promises.")],
+ 'Website design', 'Clinics')
+
+industry('/websites-for-home-services/',
+ 'Website & Google Maps SEO for Home Service Businesses in Chennai | BrandU',
+ 'Websites and Google Maps SEO for AC service, RO service, pest control, electrical, CCTV and home automation businesses in Chennai. Get more calls. Free audit.',
+ 'For AC, RO, pest control, electrical, CCTV &amp; home automation',
+ 'Be the one they <span class="hl">call first</span>.',
+ 'When an AC stops working or the RO leaks, customers search Google and call the first business they see. We make sure that is you, in every area you serve.',
+ 'BrandU builds websites and runs Google Maps SEO for home service businesses in Chennai, such as AC service, RO service, pest control, electricians, CCTV installers and home automation companies. Each site gets area pages, tap-to-call and WhatsApp buttons, and a CRM to track every job enquiry. Websites start at ₹15,000.',
+ [('Urgent customers call the first result', 'Home service searches are urgent. People call whoever is on top of Google Maps, often within minutes.'),
+  ('You serve many areas, but rank in none', 'Without a page for each area you serve, Google does not know you cover Anna Nagar, Ambattur or Velachery.'),
+  ('Calls and WhatsApps get missed', 'On a job site you miss calls. Without a list of enquiries, follow-ups and repeat AMC customers slip away.')],
+ [('', 'WEBSITE', 'Service website', 'Every service on its own page, prices or starting prices, brands you handle, photos of real jobs, and one-tap call and WhatsApp.'),
+  ('lime', 'AREA PAGES', 'Rank in every area', 'Pages like "AC service in Anna Nagar" for each area you cover, so you show up where your customers are.'),
+  ('ink', 'CRM', 'Never miss a job', 'Every enquiry saved with phone, area and service. Follow-up reminders and a list of AMC customers to call for renewals.')],
+ [('Breakdown', "A customer's AC, RO or wiring fails at home."),
+  ('Search', 'They search "AC service near me" or "RO service Ambattur".'),
+  ('Top 3', 'Your business shows on Google Maps with recent reviews.'),
+  ('Call', 'They tap call or WhatsApp straight from Google or your site.'),
+  ('Repeat', 'The job is saved in your CRM for AMC and repeat service reminders.')],
+ [("How much does a website for a service business cost?", "A service business website with service pages, area pages, call and WhatsApp buttons starts at ₹15,000 one-time. The Growth plan at ₹60,000 per year adds 12 months of SEO, Google Maps work and a lead CRM."),
+  ("Can you help me rank in multiple areas of Chennai?", "Yes. We create a page for each area you serve and set your Google Business Profile service areas, so you can show up in searches across Chennai."),
+  ("I get most work from WhatsApp. Do I still need a website?", "Yes. WhatsApp keeps existing customers, but new customers find you on Google. A website with reviews and area pages makes Google show you to people who have never heard of you."),
+  ("Can I track AMC customers?", "Yes. The BrandU CRM keeps every customer with their service and dates, so you can remind them when an AMC or service is due.")],
+ 'Website design', 'Home services')
