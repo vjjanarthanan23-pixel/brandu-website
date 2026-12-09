@@ -4,7 +4,7 @@ import json, os
 
 import os.path as _p
 OUT = _p.join(_p.dirname(_p.dirname(_p.abspath(__file__))), 'site')
-DOMAIN = 'https://brandyou.co.in'
+DOMAIN = 'https://brandu.co.in'
 CITIES = 'Chennai, Coimbatore, Madurai, Trichy, Salem, Tirunelveli, Erode and Tiruppur'
 
 MARK = ('<span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100">'
@@ -105,9 +105,9 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 <p style="margin-top:14px;color:var(--soft);max-width:420px">BrandU is a website design, e-commerce, SEO, AEO, GEO, app development and CRM agency for businesses across Tamil Nadu, including {CITIES}.</p>
 </div>
 <nav aria-label="Services"><strong style="color:#fff">Services</strong><a href="/website-design/">Website design company in Tamil Nadu</a><a href="/ecommerce-website-development/">E-commerce website development</a><a href="/seo-aeo-geo/">SEO, AEO &amp; GEO services</a><a href="/app-development-crm/">App development &amp; CRM</a><a href="/free-website-audit/">Free website audit</a></nav>
-<nav aria-label="Contact"><strong style="color:#fff">Contact</strong><a data-wa href="/free-website-audit/" style="color:var(--lime);font-weight:700">WhatsApp us</a><a data-tel href="/free-website-audit/">Call us</a><a data-mail href="/free-website-audit/">hello@brandyou.co.in</a><span style="color:var(--soft)">Mon–Sat, 10am–7pm</span></nav>
+<nav aria-label="Contact"><strong style="color:#fff">Contact</strong><a data-wa href="/free-website-audit/" style="color:var(--lime);font-weight:700">WhatsApp us</a><a data-tel href="/free-website-audit/">Call us</a><a data-mail href="/free-website-audit/">hello@brandu.co.in</a><span style="color:var(--soft)">Mon–Sat, 10am–7pm</span></nav>
 </div>
-<p class="copy">© 2026 BrandU (Brand You) · brandyou.co.in · <a href="/privacy/" style="color:inherit">Privacy policy</a></p>
+<p class="copy">© 2026 BrandU · brandu.co.in · <a href="/privacy/" style="color:inherit">Privacy policy</a></p>
 </div></footer>
 <div class="mbar"><a data-tel href="/free-website-audit/">Call</a><a data-wa href="/free-website-audit/">WhatsApp us</a></div>
 <script src="/assets/main.js" defer></script>

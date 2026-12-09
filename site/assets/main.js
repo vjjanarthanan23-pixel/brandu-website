@@ -3,7 +3,7 @@
 var BRANDU = {
   whatsapp: '91XXXXXXXXXX', // full number with country code, digits only
   phone: '+91XXXXXXXXXX',
-  email: 'hello@brandyou.co.in'
+  email: 'hello@brandu.co.in'
 };
 // ==================================
 

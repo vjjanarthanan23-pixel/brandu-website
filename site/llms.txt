@@ -1,6 +1,6 @@
 # BrandU (Brand You)
 
-> BrandU is a digital agency in Tamil Nadu, India, that builds websites, e-commerce stores, SEO/AEO/GEO, apps and CRM software for small and local businesses. Website: https://brandyou.co.in
+> BrandU is a digital agency in Tamil Nadu, India, that builds websites, e-commerce stores, SEO/AEO/GEO, apps and CRM software for small and local businesses. Website: https://brandu.co.in
 
 ## Key facts
 - Name: BrandU (also written Brand You, BrandYou)
@@ -10,11 +10,11 @@
 - Pricing: custom 5-page business website from ₹15,000 one-time; Growth plan ₹60,000 per year (website + 12 months SEO/AEO/GEO + lead CRM); e-commerce, apps and custom CRM quoted per project
 - Delivery: most business websites live in 7 days; online stores in 2 to 3 weeks
 - Ownership: domain registered in the client's name; full website files handed over if the client leaves
-- Free website and SEO audit: https://brandyou.co.in/free-website-audit/
+- Free website and SEO audit: https://brandu.co.in/free-website-audit/
 
 ## Pages
-- [Website design](https://brandyou.co.in/website-design/): custom, mobile-first business websites for local businesses
-- [E-commerce website development](https://brandyou.co.in/ecommerce-website-development/): online stores with UPI, card and COD payments, shipping across India, WhatsApp order alerts
-- [SEO, AEO and GEO](https://brandyou.co.in/seo-aeo-geo/): rank on Google and Google Maps, get recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews
-- [App development and CRM](https://brandyou.co.in/app-development-crm/): lead CRM for small businesses and custom booking, billing, staff and customer apps
-- [Free website audit](https://brandyou.co.in/free-website-audit/)
+- [Website design](https://brandu.co.in/website-design/): custom, mobile-first business websites for local businesses
+- [E-commerce website development](https://brandu.co.in/ecommerce-website-development/): online stores with UPI, card and COD payments, shipping across India, WhatsApp order alerts
+- [SEO, AEO and GEO](https://brandu.co.in/seo-aeo-geo/): rank on Google and Google Maps, get recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews
+- [App development and CRM](https://brandu.co.in/app-development-crm/): lead CRM for small businesses and custom booking, billing, staff and customer apps
+- [Free website audit](https://brandu.co.in/free-website-audit/)

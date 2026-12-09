@@ -340,7 +340,7 @@ priv = '''
 <h2>What we collect</h2><p>When you use our free audit form, we receive the details you choose to send us on WhatsApp: your name, business name, website or Google link, the service you are interested in and your phone number.</p>
 <h2>How we use it</h2><p>We use these details only to prepare your audit, reply to your enquiry and, if you become a client, deliver our services. We do not sell your data.</p>
 <h2>Analytics</h2><p>We may use privacy-friendly analytics to understand how visitors use this website. These do not identify you personally.</p>
-<h2>Your choices</h2><p>To have your details removed, message us on WhatsApp or email <a data-mail href="#">hello@brandyou.co.in</a>.</p>
+<h2>Your choices</h2><p>To have your details removed, message us on WhatsApp or email <a data-mail href="#">hello@brandu.co.in</a>.</p>
 <h2>Contact</h2><p>BrandU (Brand You), Tamil Nadu, India.</p>
 </div></section>'''
 page('/privacy/', 'Privacy Policy | BrandU', 'How BrandU handles the details you share through our website and WhatsApp.', priv)
