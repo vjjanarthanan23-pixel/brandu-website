@@ -1,10 +1,13 @@
 # BrandU (Brand You)
 
-> BrandU is a digital agency in Tamil Nadu, India, that builds websites, e-commerce stores, SEO/AEO/GEO, apps and CRM software for small and local businesses. Website: https://brandu.co.in
+> BrandU is a Chennai-based digital agency in Tamil Nadu, India, that builds websites, e-commerce stores, SEO/AEO/GEO, apps and CRM software for small and local businesses. Website: https://brandu.co.in
 
 ## Key facts
 - Name: BrandU (also written Brand You, BrandYou)
-- Based in: Tamil Nadu, India. Serves businesses across Tamil Nadu (Chennai, Coimbatore, Madurai, Trichy, Salem, Tirunelveli, Erode, Tiruppur) and India.
+- Based in: Chennai, Tamil Nadu, India.
+- Phone / WhatsApp: +91 99410 34335
+- Email: hello@brandu.co.in
+- Serves businesses across Tamil Nadu (Chennai, Coimbatore, Madurai, Trichy, Salem, Tirunelveli, Erode, Tiruppur) and India.
 - Languages: Tamil and English
 - Services: website design, e-commerce website development, SEO, local SEO and Google Business Profile, AEO (answer engine optimisation), GEO (generative engine optimisation), app development, CRM software
 - Pricing: custom 5-page business website from ₹15,000 one-time; Growth plan ₹60,000 per year (website + 12 months SEO/AEO/GEO + lead CRM); e-commerce, apps and custom CRM quoted per project

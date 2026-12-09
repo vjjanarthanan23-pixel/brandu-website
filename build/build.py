@@ -23,10 +23,12 @@ ORG = {
     "url": DOMAIN + "/",
     "logo": DOMAIN + "/assets/logo.svg",
     "image": DOMAIN + "/assets/logo.svg",
-    "description": "BrandU is a website design, e-commerce, SEO (including AEO and GEO), app development and CRM agency for small and local businesses in Tamil Nadu, India.",
+    "description": "BrandU is a website design, e-commerce, SEO (including AEO and GEO), app development and CRM agency based in Chennai, serving small and local businesses across Tamil Nadu, India.",
     "slogan": "Websites that bring you customers.",
-    "areaServed": [{"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
-    "address": {"@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+    "areaServed": [{"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
+    "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+    "telephone": "+91-99410-34335",
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-99410-34335", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Tamil"]},
     "knowsLanguage": ["en", "ta"],
     "priceRange": "₹₹",
     "knowsAbout": ["Website design", "E-commerce website development", "Online store", "Search engine optimisation", "Local SEO", "Google Business Profile",
@@ -69,6 +71,7 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
             {"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (u, n) in enumerate(crumbs)]})
     graph += schema_extra or []
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    mnav = ''.join(f'<a href="{u}">{n}</a>' for u, n in [('/', 'Home')] + NAV + [('/app-development-crm/#case-studies', 'Case studies')])
     nav = ''.join(f'<a class="nl" href="{u}"' + (' aria-current="page"' if u == current else '') + f'>{n}</a>' for u, n in NAV)
     html = f'''<!doctype html>
 <html lang="en-IN">
@@ -98,7 +101,7 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 <a href="#main" style="position:absolute;left:-9999px">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="BrandU home">Brand{MARK}</a>
-<nav class="nav" aria-label="Main">{nav}<a class="btn btn-ink btn-sm" href="/free-website-audit/">Free audit</a></nav>
+<nav class="nav" aria-label="Main">{nav}<a class="btn btn-ink btn-sm" href="/free-website-audit/">Free audit</a><details class="mnav"><summary aria-label="Open menu"><span></span><span></span><span></span></summary><div class="mnav-panel">{mnav}<a class="btn btn-lime" href="/free-website-audit/">Get a free audit →</a><a class="mnav-call" data-tel href="tel:+919941034335">Call +91 99410 34335</a></div></details></nav>
 </div></header>
 <main id="main">
 {body}
@@ -106,10 +109,10 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 <footer class="ftr"><div class="wrap"><div>
 <div style="flex:1 1 320px">
 <p class="big">Brand{MARK}</p>
-<p style="margin-top:14px;color:var(--soft);max-width:420px">BrandU is a website design, e-commerce, SEO, AEO, GEO, app development and CRM agency for businesses across Tamil Nadu, including {CITIES}.</p>
+<p style="margin-top:14px;color:var(--soft);max-width:420px">BrandU is a website design, e-commerce, SEO, AEO, GEO, app development and CRM agency for businesses based in Chennai and working across Tamil Nadu, including {CITIES}.</p>
 </div>
 <nav aria-label="Services"><strong style="color:#fff">Services</strong><a href="/website-design/">Website design company in Tamil Nadu</a><a href="/ecommerce-website-development/">E-commerce website development</a><a href="/seo-aeo-geo/">SEO, AEO &amp; GEO services</a><a href="/app-development-crm/">App development &amp; CRM</a><a href="/free-website-audit/">Free website audit</a></nav>
-<nav aria-label="Contact"><strong style="color:#fff">Contact</strong><a data-wa href="/free-website-audit/" style="color:var(--lime);font-weight:700">WhatsApp us</a><a data-tel href="/free-website-audit/">Call us</a><a data-mail href="/free-website-audit/">hello@brandu.co.in</a><span style="color:var(--soft)">Mon–Sat, 10am–7pm</span></nav>
+<nav aria-label="Contact"><strong style="color:#fff">Contact</strong><a data-wa href="https://wa.me/919941034335" style="color:var(--lime);font-weight:700">WhatsApp +91 99410 34335</a><a data-tel href="tel:+919941034335">Call +91 99410 34335</a><a data-mail href="/free-website-audit/">hello@brandu.co.in</a><span style="color:var(--soft)">Mon–Sat, 10am–7pm</span></nav>
 </div>
 <p class="copy">© 2026 BrandU · brandu.co.in · <a href="/privacy/" style="color:inherit">Privacy policy</a></p>
 </div></footer>

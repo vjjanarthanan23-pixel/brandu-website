@@ -1,8 +1,8 @@
 // BrandU site script
 // ==== EDIT THESE BEFORE LAUNCH ====
 var BRANDU = {
-  whatsapp: '91XXXXXXXXXX', // full number with country code, digits only
-  phone: '+91XXXXXXXXXX',
+  whatsapp: '919941034335', // full number with country code, digits only
+  phone: '+919941034335',
   email: 'hello@brandu.co.in'
 };
 // ==================================

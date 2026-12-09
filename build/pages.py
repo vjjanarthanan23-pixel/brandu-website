@@ -2,7 +2,7 @@
 
 # ---------------- HOME ----------------
 home_faqs = [
-    ("What does BrandU do?", "BrandU is a digital agency in Tamil Nadu that designs websites and e-commerce stores, does SEO, AEO and GEO so businesses show up on Google, Google Maps and AI assistants, and builds apps and CRM software to manage leads."),
+    ("What does BrandU do?", "BrandU is a Chennai-based digital agency that designs websites and e-commerce stores, does SEO, AEO and GEO so businesses show up on Google, Google Maps and AI assistants, and builds apps and CRM software to manage leads."),
     ("How much does a website cost in Tamil Nadu with BrandU?", "A custom 5-page business website starts at ₹15,000 one-time. The Growth plan, with the website, 12 months of SEO, AEO and GEO, and a lead CRM, is ₹60,000 per year. Apps and custom CRM are quoted per project."),
     ("Do you build e-commerce websites?", "Yes. BrandU builds e-commerce websites and online stores for Tamil Nadu businesses, with UPI, card and cash-on-delivery payments, product and order management, shipping integration, WhatsApp order alerts and product SEO."),
     ("What are AEO and GEO?", "AEO (answer engine optimisation) and GEO (generative engine optimisation) structure your website so AI assistants like ChatGPT, Gemini, Perplexity and Google AI Overviews can understand it and recommend your business in their answers."),
@@ -25,7 +25,7 @@ home = f'''
 <div>
 <p class="pill rv"><span class="dot"></span>Website design · SEO · AEO · GEO · CRM</p>
 <h1 class="rv d1">Websites that bring you <span class="rot"><span><i>customers.</i></span></span></h1>
-<p class="lead rv d2">BrandU is a website design, e-commerce, SEO and CRM agency in Tamil Nadu. We build your website or online store, get you found on Google, Google Maps and AI assistants like ChatGPT, and give you a CRM to close every lead.</p>
+<p class="lead rv d2">BrandU is a Chennai-based website design, e-commerce, SEO and CRM agency working with businesses across Tamil Nadu. We build your website or online store, get you found on Google, Google Maps and AI assistants like ChatGPT, and give you a CRM to close every lead.</p>
 <div class="ctas rv d3"><a class="btn btn-ink" href="/free-website-audit/">Get my free audit →</a><a class="btn" href="#check">Check my score in 30s</a></div>
 <div class="ticks rv d4"><span>✓ Live in 7 days</span><span>✓ Domain in your name</span><span>✓ Tamil &amp; English support</span></div>
 </div>
@@ -112,8 +112,8 @@ home = f'''
 {audit_block()}
 {faq_html(home_faqs)}
 '''
-page('/', 'BrandU | Website Design, E-commerce & SEO Agency in Tamil Nadu',
-     'BrandU builds websites, online stores, SEO, AEO, GEO, apps and CRM for Tamil Nadu businesses. Get found on Google, Maps and ChatGPT. Free audit.',
+page('/', 'BrandU | Website Design & SEO Company in Chennai, Tamil Nadu',
+     'Chennai-based BrandU builds websites, online stores, SEO, AEO, GEO, apps and CRM for businesses across Tamil Nadu. Get found on Google, Maps and ChatGPT.',
      home, [faq_schema(home_faqs)])
 
 
@@ -134,10 +134,10 @@ wd_faqs = [
     ("Can I edit the website myself?", "Small text and price changes are included in our support. If you want to edit often, we can add a simple editor for your pages."),
     ("Do you redesign old websites?", "Yes. We rebuild slow or outdated websites and set up 301 redirects so you keep your existing Google rankings."),
 ]
-wd = hero('Website design company in Tamil Nadu',
+wd = hero('Website design company in Chennai &amp; Tamil Nadu',
           'Website design for local businesses that brings <span class="hl">real enquiries</span>.',
           f'BrandU designs fast, mobile-first business websites for clinics, shops, service companies and startups across Tamil Nadu, including {CITIES}.',
-          'BrandU is a website design company in Tamil Nadu that builds custom 5-page business websites from ₹15,000, live in 7 days, with WhatsApp, call and enquiry buttons, SEO basics and Google Business Profile setup included. The domain is registered in your name.')
+          'BrandU is a website design company in Chennai, serving all of Tamil Nadu, that builds custom 5-page business websites from ₹15,000, live in 7 days, with WhatsApp, call and enquiry buttons, SEO basics and Google Business Profile setup included. The domain is registered in your name.')
 wd += f'''
 <section class="sec" style="padding-top:0"><div class="wrap">
 <h2 class="sr" style="margin-bottom:32px">What's included in every website</h2>
@@ -166,7 +166,7 @@ wd += f'''
 {audit_block('Get a website that brings customers.')}
 {faq_html(wd_faqs, 'Website design questions')}
 '''
-page('/website-design/', 'Website Design Company in Tamil Nadu | From ₹15,000 | BrandU',
+page('/website-design/', 'Website Design Company in Chennai | From ₹15,000 | BrandU',
      'Custom, mobile-first website design for local businesses in Chennai, Coimbatore, Madurai and across Tamil Nadu. SEO-ready, live in 7 days, from ₹15,000.',
      wd, [faq_schema(wd_faqs), {"@type": "Service", "name": "Website design", "serviceType": "Website design", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu", "offers": {"@type": "Offer", "price": "15000", "priceCurrency": "INR"}}],
      [('/', 'Home'), ('/website-design/', 'Website design')], '/website-design/')
@@ -179,10 +179,10 @@ seo_faqs = [
     ("How long does local SEO take?", "Google Maps and Google Business Profile improvements usually show within weeks. Ranking for competitive keywords on Google usually takes 3 to 6 months of consistent work."),
     ("Do you guarantee first-page rankings?", "No honest agency can guarantee rankings, because Google and AI assistants decide. We commit to the work, share monthly reports on calls, enquiries and rankings, and keep improving what moves results."),
 ]
-seo = hero('SEO, AEO &amp; GEO services in Tamil Nadu',
+seo = hero('SEO, AEO &amp; GEO services in Chennai &amp; Tamil Nadu',
            'Get found on Google, Google Maps and <span class="hl">AI answers</span>.',
            'Customers now ask Google, Maps and AI assistants like ChatGPT who to call. BrandU makes sure the answer is your business.',
-           'BrandU provides SEO, local SEO, AEO and GEO services in Tamil Nadu. We optimise your website and Google Business Profile so your business ranks on Google and Google Maps and gets recommended by AI assistants like ChatGPT, Gemini, Perplexity and Google AI Overviews. Plans start at ₹60,000 per year including the website and a lead CRM.')
+           'BrandU provides SEO, local SEO, AEO and GEO services in Chennai and across Tamil Nadu. We optimise your website and Google Business Profile so your business ranks on Google and Google Maps and gets recommended by AI assistants like ChatGPT, Gemini, Perplexity and Google AI Overviews. Plans start at ₹60,000 per year including the website and a lead CRM.')
 seo += f'''
 <section class="sec" style="padding-top:0"><div class="wrap">
 <h2 class="sr" style="margin-bottom:32px">Three ways customers find you, one plan</h2>
@@ -200,7 +200,7 @@ seo += f'''
 {audit_block('See where you rank today. Free.')}
 {faq_html(seo_faqs, 'SEO, AEO and GEO questions')}
 '''
-page('/seo-aeo-geo/', 'SEO, AEO & GEO Services in Tamil Nadu | BrandU',
+page('/seo-aeo-geo/', 'SEO Company in Chennai | SEO, AEO & GEO Services | BrandU',
      'Local SEO, AEO and GEO services in Tamil Nadu. Rank on Google and Google Maps and get recommended by ChatGPT, Gemini and AI Overviews. Free SEO audit.',
      seo, [faq_schema(seo_faqs), {"@type": "Service", "name": "SEO, AEO and GEO", "serviceType": "Search engine optimisation", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu", "offers": {"@type": "Offer", "price": "60000", "priceCurrency": "INR"}}],
      [('/', 'Home'), ('/seo-aeo-geo/', 'SEO, AEO & GEO')], '/seo-aeo-geo/')
@@ -213,10 +213,10 @@ app_faqs = [
     ("Can the CRM send WhatsApp alerts?", "Yes. New website enquiries can alert you on WhatsApp instantly so you reply first."),
     ("Is my business data safe?", "Each client's data is kept separate with secure logins and role-based access, hosted on reliable cloud infrastructure with backups."),
 ]
-app = hero('App development &amp; CRM software in Tamil Nadu',
+app = hero('App development &amp; CRM software in Chennai',
            'Apps and CRM that make sure <span class="hl">no lead is lost</span>.',
            'From a simple lead CRM to custom booking, billing and staff apps, BrandU builds software around how your business actually works.',
-           'BrandU is an app development and CRM company in Tamil Nadu. We provide a ready lead CRM for small businesses, included free with our Growth plan, and build custom web and mobile apps such as booking systems, billing tools, staff apps and customer portals.')
+           'BrandU is an app development and CRM company in Chennai, Tamil Nadu. We provide a ready lead CRM for small businesses, included free with our Growth plan, and build custom web and mobile apps such as booking systems, billing tools, staff apps and customer portals.')
 app += f'''
 <section class="sec" style="padding-top:0"><div class="wrap">
 <h2 class="sr" style="margin-bottom:32px">BrandU lead CRM</h2>
@@ -273,7 +273,7 @@ app += f'''
 {audit_block('Tell us how you work. We will build around it.')}
 {faq_html(app_faqs, 'App development and CRM questions')}
 '''
-page('/app-development-crm/', 'App Development & CRM Software in Tamil Nadu | BrandU',
+page('/app-development-crm/', 'App Development & CRM Software Company in Chennai | BrandU',
      'Lead CRM for small businesses and custom app development in Tamil Nadu: booking, billing, staff and customer apps. CRM free with the BrandU Growth plan.',
      app, [faq_schema(app_faqs), {"@type": "Service", "name": "App development and CRM software", "serviceType": "Software development", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu"}],
      [('/', 'Home'), ('/app-development-crm/', 'App development & CRM')], '/app-development-crm/')
@@ -289,10 +289,10 @@ ec_faqs = [
     ("Can I manage products and orders myself?", "Yes. You get an easy dashboard to add products, change prices and stock, and manage orders, plus WhatsApp alerts for every new order."),
     ("How long does it take to launch an online store?", "A standard online store with up to 50 products usually launches in 2 to 3 weeks once product photos and details are ready."),
 ]
-ec = hero('E-commerce website development in Tamil Nadu',
+ec = hero('E-commerce website development in Chennai &amp; Tamil Nadu',
           'Online stores that turn visitors into <span class="hl">paid orders</span>.',
           f'BrandU builds fast, mobile-first e-commerce websites for Tamil Nadu brands, shops and makers who want to sell across India, with UPI payments, shipping and WhatsApp order alerts built in.',
-          'BrandU is an e-commerce website development company in Tamil Nadu. We build online stores with UPI, card and cash-on-delivery payments, product and order management, shipping integration across India, WhatsApp order alerts, and product SEO so your products show on Google. Most stores launch in 2 to 3 weeks.')
+          'BrandU is an e-commerce website development company in Chennai, building online stores for brands across Tamil Nadu. We build online stores with UPI, card and cash-on-delivery payments, product and order management, shipping integration across India, WhatsApp order alerts, and product SEO so your products show on Google. Most stores launch in 2 to 3 weeks.')
 ec += f"""
 <section class="sec" style="padding-top:0"><div class="wrap">
 <h2 class="sr" style="margin-bottom:32px">Everything your online store needs</h2>
@@ -344,7 +344,7 @@ ec += f"""
 {audit_block('Ready to sell online? Get a free store plan.')}
 {faq_html(ec_faqs, 'E-commerce website questions')}
 """
-page('/ecommerce-website-development/', 'E-commerce Website Development in Tamil Nadu | BrandU',
+page('/ecommerce-website-development/', 'E-commerce Website Development in Chennai | BrandU',
      'E-commerce website development in Tamil Nadu: online stores with UPI, card and COD payments, shipping across India, WhatsApp order alerts and product SEO.',
      ec, [faq_schema(ec_faqs), {"@type": "Service", "name": "E-commerce website development", "serviceType": "E-commerce website development", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": ["Tamil Nadu", "India"]}],
      [('/', 'Home'), ('/ecommerce-website-development/', 'E-commerce website development')], '/ecommerce-website-development/')
