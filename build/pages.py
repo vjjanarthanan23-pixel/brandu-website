@@ -1,0 +1,350 @@
+# Page content. Executed by build.py.
+
+# ---------------- HOME ----------------
+home_faqs = [
+    ("What does BrandU do?", "BrandU is a digital agency in Tamil Nadu that designs websites and e-commerce stores, does SEO, AEO and GEO so businesses show up on Google, Google Maps and AI assistants, and builds apps and CRM software to manage leads."),
+    ("How much does a website cost in Tamil Nadu with BrandU?", "A custom 5-page business website starts at ₹15,000 one-time. The Growth plan, with the website, 12 months of SEO, AEO and GEO, and a lead CRM, is ₹60,000 per year. Apps and custom CRM are quoted per project."),
+    ("Do you build e-commerce websites?", "Yes. BrandU builds e-commerce websites and online stores for Tamil Nadu businesses, with UPI, card and cash-on-delivery payments, product and order management, shipping integration, WhatsApp order alerts and product SEO."),
+    ("What are AEO and GEO?", "AEO (answer engine optimisation) and GEO (generative engine optimisation) structure your website so AI assistants like ChatGPT, Gemini, Perplexity and Google AI Overviews can understand it and recommend your business in their answers."),
+    ("Who owns the website and domain?", "You do. The domain is registered in your business name, and if you ever leave, you get the full website files."),
+    ("Is the CRM really included?", "Yes. On the Growth plan, the BrandU lead CRM is included while your plan is active. After that it can continue as a small monthly subscription."),
+    ("How fast will I see results from SEO?", "Your Google Business Profile usually improves first, within weeks. Google rankings for competitive keywords build over 3 to 6 months of steady work."),
+    ("Do you work outside Chennai?", f"Yes. BrandU works with businesses across Tamil Nadu, including {CITIES}, over phone, WhatsApp and video calls, and in person where needed."),
+]
+
+checks = ''.join(f'<button type="button" class="chk" aria-pressed="{"true" if i == 0 else "false"}"><i></i>{t}</button>' for i, t in enumerate([
+    'Customers find me on Google Maps', 'My website loads fast on mobile', 'Visitors can WhatsApp me in one tap',
+    'I get new Google reviews every month', 'Every enquiry is tracked till it closes']))
+
+industries = ['RO &amp; water services', 'Clinics &amp; hospitals', 'Interiors &amp; builders', 'Home automation', 'Salons &amp; spas',
+              'Photographers', 'Restaurants', 'Schools &amp; coaching centres', 'Retail shops']
+mq = ''.join(f'<span>{x}</span><b>✦</b>' for x in industries) * 2
+
+home = f'''
+<section class="wrap hero">
+<div>
+<p class="pill rv"><span class="dot"></span>Website design · SEO · AEO · GEO · CRM</p>
+<h1 class="rv d1">Websites that bring you <span class="rot"><span><i>customers.</i><i>enquiries.</i><i>bookings.</i><i>customers.</i></span></span></h1>
+<p class="lead rv d2">BrandU is a website design, e-commerce, SEO and CRM agency in Tamil Nadu. We build your website or online store, get you found on Google, Google Maps and AI assistants like ChatGPT, and give you a CRM to close every lead.</p>
+<div class="ctas rv d3"><a class="btn btn-ink" href="/free-website-audit/">Get my free audit →</a><a class="btn" href="#check">Check my score in 30s</a></div>
+<div class="ticks rv d4"><span>✓ Live in 7 days</span><span>✓ Domain in your name</span><span>✓ Tamil &amp; English support</span></div>
+</div>
+<div class="hero-side" aria-hidden="true">
+<div class="dash fl rv d2"><small><span>Sample client dashboard</span><span>Illustration</span></small>
+<p style="margin-top:18px;font-size:14px;color:var(--soft)">Website enquiries</p>
+<p style="font-family:var(--h);font-size:34px;font-weight:700;line-height:1.1">Growing every month</p>
+<div class="bars"><i style="height:22%;animation-delay:.4s"></i><i style="height:34%;animation-delay:.5s"></i><i style="height:41%;animation-delay:.6s"></i><i style="height:55%;animation-delay:.7s"></i><i style="height:70%;animation-delay:.8s"></i><i style="height:100%;animation-delay:.9s"></i></div></div>
+<div class="badge b1 fl">Top 3 on Google Maps</div>
+<div class="badge b2 fl">Recommended in AI answers</div>
+</div>
+</section>
+
+<div class="marquee" aria-label="Industries we build websites for"><div>{mq}</div></div>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+<p class="eyebrow sr">Where customers look today</p>
+<h2 class="sr" style="max-width:860px;margin-bottom:40px">Your next customer is searching right now. We make sure they find <span class="hl">you</span>, not your competitor.</h2>
+<div class="row" aria-hidden="true">
+<div class="card hov sr"><p class="tag" style="font-size:12px">GOOGLE SEARCH</p><div class="search">website designers near me</div><div class="res"><p style="font-size:12px;color:#3E6B00;font-weight:600">yourbusiness.in</p><p style="font-size:16px;font-weight:700;color:#1A0DAB">Your Business | Trusted Service in Your Area</p></div></div>
+<div class="card hov sr"><p class="tag" style="font-size:12px">GOOGLE MAPS</p><div class="map"><i class="fl" style="animation-duration:2.4s"></i></div><div class="res" style="display:flex;justify-content:space-between"><b>Your Business</b><span>★★★★★</span></div></div>
+<div class="card ink hov sr"><p class="tag" style="font-size:12px">AI ASSISTANTS</p><div class="q">Best RO service near Kolathur?</div><div class="a">I'd recommend <b>Your Business</b>. Same-day service and great reviews.</div></div>
+</div>
+<p class="muted" style="margin-top:16px;font-size:13px">Illustrations of where your business can appear.</p>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<p class="eyebrow sr">What we do</p>
+<h2 class="sr" style="margin-bottom:40px">Be seen. Be chosen. Close the sale.</h2>
+<div class="row" style="--x:0">
+<a class="card sr" href="/website-design/"><span class="tag">01 · BE SEEN</span><h3>Website design</h3><p class="muted">Fast, animated, mobile-first business websites that turn visitors into calls and WhatsApp enquiries.</p><ul><li>✓ Custom design, not a template</li><li>✓ WhatsApp, call &amp; enquiry built in</li><li>✓ Domain in your name</li></ul><span class="more">Website design →</span></a>
+<a class="card sr" href="/ecommerce-website-development/"><span class="tag">01B · SELL ONLINE</span><h3>E-commerce websites</h3><p class="muted">Online stores with UPI and card payments, WhatsApp orders, inventory and shipping, ready to sell from day one.</p><ul><li>✓ UPI, cards &amp; COD</li><li>✓ Easy product &amp; order management</li><li>✓ Product SEO for Google Shopping</li></ul><span class="more">E-commerce →</span></a>
+<a class="card lime sr" href="/seo-aeo-geo/"><span class="tag">02 · BE CHOSEN</span><h3>SEO · AEO · GEO</h3><p>Rank on Google and Google Maps, and get recommended by ChatGPT, Gemini and Google AI Overviews.</p><ul><li>✓ Google Business Profile growth</li><li>✓ A page for every area you serve</li><li>✓ Monthly report in plain words</li></ul><span class="more">SEO, AEO &amp; GEO →</span></a>
+<a class="card ink sr" href="/app-development-crm/"><span class="tag">03 · CLOSE THE SALE</span><h3>Apps &amp; CRM</h3><p class="muted">A simple CRM for every lead, with follow-up reminders, plus custom booking, billing and business apps.</p><ul><li>✓ Lead CRM included in Growth plan</li><li>✓ WhatsApp lead alerts</li><li>✓ Web &amp; mobile apps on request</li></ul><span class="more">Apps &amp; CRM →</span></a>
+</div></div></section>
+
+<section class="sec dark" id="check"><div class="wrap" style="max-width:1080px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:0">
+<p class="eyebrow" style="color:var(--lime)">30-second check</p>
+<h2 style="font-size:clamp(32px,4.4vw,56px)">How many customers are you missing?</h2>
+<p class="muted" style="margin-top:16px">Tap what's true for your business today.</p>
+<div class="score-box" aria-live="polite"><p style="font-size:14px;color:var(--soft)">Your online score</p>
+<p class="score"><span id="score-num">20</span><small>/100</small></p>
+<div class="meter"><i id="score-meter" style="width:20%"></i></div>
+<p id="score-verdict" style="margin:16px 0 20px;font-size:15px"></p>
+<a class="btn btn-lime" style="display:block" href="/free-website-audit/">Fix my score: free audit →</a></div>
+</div>
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px">{checks}</div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="card sr" style="padding:clamp(28px,5vw,64px);flex-direction:row;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:999 1 420px;min-width:0"><h2 style="font-size:clamp(30px,4vw,52px)">You're looking at our portfolio.</h2><p class="muted" style="margin-top:16px;font-size:17px;max-width:520px">This page is built the way we build yours: the motion, the speed, and the structure Google and AI assistants read. Like how it feels? Your customers will too.</p></div>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px"><div class="okrow"><span>Loads fast on mobile data</span><b>✓</b></div><div class="okrow"><span>Schema for Google &amp; AI</span><b>✓</b></div><div class="okrow"><span>One tap to call or WhatsApp</span><b>✓</b></div></div>
+</div></div></section>
+
+<section class="sec" id="work"><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:32px"><h2 class="sr">Recent work</h2><p class="muted">Live sites. Tap to visit.</p></div>
+<div class="row">
+<a class="card hov sr" href="https://www.janushautomation.in" target="_blank" rel="noopener"><div class="shot" style="background:#1B2A3A;color:#E8EEF5;font-family:var(--h);font-size:30px;font-weight:800;letter-spacing:-.02em">janushautomation.in</div><div class="work-meta"><div><p class="muted" style="font-size:13px;font-weight:600">Home automation · Website + SEO</p><h3 style="font-size:24px;margin-top:6px">Janush Automation</h3></div><span aria-hidden="true">↗</span></div></a>
+<a class="card hov sr" href="https://myshoot.in" target="_blank" rel="noopener"><div class="shot" style="background:#2B1F1A;color:#F3E6DE;font-family:var(--h);font-size:30px;font-weight:800;letter-spacing:-.02em">myshoot.in</div><div class="work-meta"><div><p class="muted" style="font-size:13px;font-weight:600">Booking platform · Website + CRM</p><h3 style="font-size:24px;margin-top:6px">MyShoot.in</h3></div><span aria-hidden="true">↗</span></div></a>
+<a class="card lime sr" href="/free-website-audit/" style="justify-content:space-between;min-height:320px"><span class="spin" aria-hidden="true" style="width:60px;height:60px;border-radius:50%;border:2px dashed var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px">+</span><div><h3>Your business here.</h3><p style="margin-top:10px;font-weight:600">Start with a free audit →</p></div></a>
+</div></div></section>
+
+<section class="sec dark" id="pricing"><div class="wrap">
+<p class="eyebrow">Pricing</p>
+<h2 style="max-width:720px;margin-bottom:40px">Website design and SEO pricing. No surprise bills.</h2>
+<div class="row" style="align-items:stretch">
+<div class="card plan sr"><h3>Website</h3><p class="price">₹15,000<small style="color:var(--soft)"> one-time</small></p><ul><li>✓ Custom 5-page business website</li><li>✓ Google Business Profile setup</li><li>✓ WhatsApp &amp; enquiry form</li><li>✓ Domain &amp; hosting for year one</li></ul><a class="btn" href="/free-website-audit/">Start with Website</a></div>
+<div class="card plan lime sr" style="color:var(--ink)"><span class="pop">MOST POPULAR</span><h3>Growth</h3><p class="price">₹60,000<small> / year</small></p><ul><li>✓ Custom 5-page website</li><li>✓ 12 months SEO · AEO · GEO</li><li>✓ Area pages + monthly content</li><li>✓ Lead CRM included</li><li>✓ Monthly results report</li></ul><a class="btn btn-ink" href="/free-website-audit/">Choose Growth</a></div>
+<div class="card plan sr"><h3>Apps &amp; CRM</h3><p class="price">Custom<small style="color:var(--soft)"> quote</small></p><ul><li>✓ Booking, billing &amp; staff apps</li><li>✓ CRM built around your process</li><li>✓ Web + mobile</li><li>✓ Ongoing support plans</li></ul><a class="btn" href="/app-development-crm/">See Apps &amp; CRM</a></div>
+</div>
+<p style="margin-top:24px;font-size:14px;color:var(--soft)">Add-ons: premium animated design, extra pages, professional photo &amp; video shoots.</p>
+</div></section>
+
+<section class="sec" id="process"><div class="wrap">
+<h2 class="sr" style="margin-bottom:40px">From first call to first lead</h2>
+<div class="row">
+<div class="step sr"><b>01</b><h3>Free audit</h3><p>We check your website and Google presence and show what's costing you customers.</p></div>
+<div class="step sr"><b>02</b><h3>Design in 7 days</h3><p>Pick a style, share your content. Two rounds of changes included.</p></div>
+<div class="step sr"><b>03</b><h3>Launch &amp; get found</h3><p>Google, Maps and AI-ready from day one. CRM switched on.</p></div>
+<div class="step ink sr"><b>04</b><h3>Grow every month</h3><p>More reviews, new content, clear reports on calls and enquiries.</p></div>
+</div></div></section>
+
+{audit_block()}
+{faq_html(home_faqs)}
+'''
+page('/', 'BrandU | Website Design, E-commerce & SEO Agency in Tamil Nadu',
+     'BrandU builds websites, online stores, SEO, AEO, GEO, apps and CRM for Tamil Nadu businesses. Get found on Google, Maps and ChatGPT. Free audit.',
+     home, [faq_schema(home_faqs)])
+
+
+WHY = f'''<section class="sec" style="padding-bottom:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">Why businesses choose BrandU</h2>
+<div class="row">
+<div class="step sr"><b>7 days</b><h3>Fast delivery</h3><p>Most business websites go live within a week of getting your content.</p></div>
+<div class="step sr"><b>100%</b><h3>You own it</h3><p>Domain in your name and full website files if you ever leave. No lock-in.</p></div>
+<div class="step sr"><b>1 team</b><h3>Website to sales</h3><p>Design, SEO, AEO, GEO, CRM and apps under one roof, so nothing falls between vendors.</p></div>
+<div class="step ink sr"><b>தமிழ்</b><h3>Local support</h3><p>Talk to us in Tamil or English, on WhatsApp, phone or in person across Tamil Nadu.</p></div>
+</div></div></section>'''
+
+# ---------------- WEBSITE DESIGN ----------------
+wd_faqs = [
+    ("How much does website design cost in Tamil Nadu?", "With BrandU, a custom 5-page business website costs ₹15,000 one-time, including Google Business Profile setup, WhatsApp and enquiry form, and domain and hosting for the first year. Premium animated designs and extra pages are add-ons."),
+    ("How long does it take to build a website?", "Most BrandU business websites go live in 7 days once we have your logo, photos and service details."),
+    ("Is the website mobile friendly and SEO ready?", "Yes. Every site is designed mobile-first, loads fast on mobile data, and ships with titles, meta descriptions, schema markup, a sitemap and Google Search Console setup."),
+    ("Can I edit the website myself?", "Small text and price changes are included in our support. If you want to edit often, we can add a simple editor for your pages."),
+    ("Do you redesign old websites?", "Yes. We rebuild slow or outdated websites and set up 301 redirects so you keep your existing Google rankings."),
+]
+wd = hero('Website design company in Tamil Nadu',
+          'Website design for local businesses that brings <span class="hl">real enquiries</span>.',
+          f'BrandU designs fast, mobile-first business websites for clinics, shops, service companies and startups across Tamil Nadu, including {CITIES}.',
+          'BrandU is a website design company in Tamil Nadu that builds custom 5-page business websites from ₹15,000, live in 7 days, with WhatsApp, call and enquiry buttons, SEO basics and Google Business Profile setup included. The domain is registered in your name.')
+wd += f'''
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">What's included in every website</h2>
+<div class="row">
+<div class="card sr"><h3>Custom design</h3><p class="muted">Designed for your brand and customers, with light animation that feels premium without slowing the site down.</p></div>
+<div class="card sr"><h3>Built to convert</h3><p class="muted">Sticky WhatsApp and call buttons, enquiry forms and clear offers on every page, so visitors contact you instead of leaving.</p></div>
+<div class="card sr"><h3>SEO-ready from day one</h3><p class="muted">Keyword-based page titles, schema markup, sitemap, fast loading and Google Search Console setup.</p></div>
+<div class="card sr"><h3>Google Business Profile</h3><p class="muted">We set up or clean up your Google Maps listing so local customers can find, call and review you.</p></div>
+<div class="card sr"><h3>Domain &amp; hosting</h3><p class="muted">Domain in your name, secure HTTPS hosting for the first year, and daily-ready backups.</p></div>
+<div class="card sr"><h3>Yours to keep</h3><p class="muted">If you ever leave, you get the full website files. No lock-in.</p></div>
+</div></div></section>
+<section class="sec dark"><div class="wrap">
+<h2 style="margin-bottom:16px">Who we build websites for</h2>
+<p class="lead" style="margin-bottom:32px">Local businesses whose customers search on Google before they call.</p>
+<div class="row">{''.join(f'<div class="card plan" style="padding:22px 26px"><h3 style="font-size:22px">{x}</h3></div>' for x in industries)}</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">How our website design process works</h2>
+<div class="row">
+<div class="step sr"><b>01</b><h3>Free audit &amp; call</h3><p>We review your current site or Google listing and understand your customers.</p></div>
+<div class="step sr"><b>02</b><h3>Pick a style</h3><p>Choose from clean, bold, premium or local design styles. Share your content checklist.</p></div>
+<div class="step sr"><b>03</b><h3>Design &amp; build</h3><p>We design and build in 7 days. Two rounds of changes included.</p></div>
+<div class="step ink sr"><b>04</b><h3>Launch</h3><p>We connect your domain, submit to Google and hand over everything.</p></div>
+</div></div></section>
+{WHY}
+{audit_block('Get a website that brings customers.')}
+{faq_html(wd_faqs, 'Website design questions')}
+'''
+page('/website-design/', 'Website Design Company in Tamil Nadu | From ₹15,000 | BrandU',
+     'Custom, mobile-first website design for local businesses in Chennai, Coimbatore, Madurai and across Tamil Nadu. SEO-ready, live in 7 days, from ₹15,000.',
+     wd, [faq_schema(wd_faqs), {"@type": "Service", "name": "Website design", "serviceType": "Website design", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu", "offers": {"@type": "Offer", "price": "15000", "priceCurrency": "INR"}}],
+     [('/', 'Home'), ('/website-design/', 'Website design')], '/website-design/')
+
+# ---------------- SEO AEO GEO ----------------
+seo_faqs = [
+    ("What is the difference between SEO, AEO and GEO?", "SEO helps your website rank in Google search results. AEO (answer engine optimisation) helps your business appear as the direct answer in Google featured snippets, AI Overviews and voice search. GEO (generative engine optimisation) helps AI assistants like ChatGPT, Gemini and Perplexity recommend your business."),
+    ("How do I get my business recommended by ChatGPT?", "AI assistants recommend businesses they can clearly understand and verify. That means a website with clear answers about your services, prices and area, structured data, consistent business details across Google and directories, real reviews, and mentions on trusted local sites. BrandU sets all of this up."),
+    ("How much do SEO services cost in Tamil Nadu?", "BrandU's Growth plan is ₹60,000 per year and includes a custom website, 12 months of SEO, AEO and GEO, area pages, monthly content, a lead CRM and a monthly report."),
+    ("How long does local SEO take?", "Google Maps and Google Business Profile improvements usually show within weeks. Ranking for competitive keywords on Google usually takes 3 to 6 months of consistent work."),
+    ("Do you guarantee first-page rankings?", "No honest agency can guarantee rankings, because Google and AI assistants decide. We commit to the work, share monthly reports on calls, enquiries and rankings, and keep improving what moves results."),
+]
+seo = hero('SEO, AEO &amp; GEO services in Tamil Nadu',
+           'Get found on Google, Google Maps and <span class="hl">AI answers</span>.',
+           'Customers now ask Google, Maps and AI assistants like ChatGPT who to call. BrandU makes sure the answer is your business.',
+           'BrandU provides SEO, local SEO, AEO and GEO services in Tamil Nadu. We optimise your website and Google Business Profile so your business ranks on Google and Google Maps and gets recommended by AI assistants like ChatGPT, Gemini, Perplexity and Google AI Overviews. Plans start at ₹60,000 per year including the website and a lead CRM.')
+seo += f'''
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">Three ways customers find you, one plan</h2>
+<div class="row">
+<div class="card sr"><span class="tag">SEO</span><h3>Rank on Google</h3><p class="muted">Keyword research, service and area pages, on-page SEO, technical fixes, speed and internal linking for searches like "best clinic in Coimbatore" or "AC service near me".</p></div>
+<div class="card lime sr"><span class="tag">LOCAL SEO &amp; AEO</span><h3>Win Google Maps &amp; answers</h3><p>Google Business Profile optimisation, review growth, local citations, FAQ content and schema so you appear in the Maps top 3, featured snippets and AI Overviews.</p></div>
+<div class="card ink sr"><span class="tag">GEO</span><h3>Get recommended by AI</h3><p class="muted">Clear, fact-based content, structured data, llms.txt, consistent business details and trusted mentions, so ChatGPT, Gemini and Perplexity can recommend you by name.</p></div>
+</div></div></section>
+<section class="sec dark"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 360px"><h2>What you get every month</h2><p class="lead">Steady work that compounds, with a report you can actually read.</p></div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+{''.join(f'<div class="okrow" style="border-color:#3A3A36"><span>{x}</span><b style="color:var(--lime)">✓</b></div>' for x in ['New service or area pages written for search', 'Google Business Profile posts, photos and review replies', 'FAQ and answer content for AI assistants', 'Technical and speed checks', 'Ranking, call and enquiry report'])}
+</div></div></section>
+{WHY}
+{audit_block('See where you rank today. Free.')}
+{faq_html(seo_faqs, 'SEO, AEO and GEO questions')}
+'''
+page('/seo-aeo-geo/', 'SEO, AEO & GEO Services in Tamil Nadu | BrandU',
+     'Local SEO, AEO and GEO services in Tamil Nadu. Rank on Google and Google Maps and get recommended by ChatGPT, Gemini and AI Overviews. Free SEO audit.',
+     seo, [faq_schema(seo_faqs), {"@type": "Service", "name": "SEO, AEO and GEO", "serviceType": "Search engine optimisation", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu", "offers": {"@type": "Offer", "price": "60000", "priceCurrency": "INR"}}],
+     [('/', 'Home'), ('/seo-aeo-geo/', 'SEO, AEO & GEO')], '/seo-aeo-geo/')
+
+# ---------------- APPS & CRM ----------------
+app_faqs = [
+    ("What is a CRM and does a small business need one?", "A CRM (customer relationship management) system keeps every enquiry, customer and follow-up in one place. If you get leads from your website, WhatsApp, calls and Instagram and sometimes forget to follow up, a simple CRM pays for itself quickly."),
+    ("How much does CRM software cost with BrandU?", "The BrandU lead CRM is included free with the Growth plan while the plan is active. Custom CRM software built around your process is quoted per project after a free call."),
+    ("Do you build mobile apps?", "Yes. We build web apps and mobile apps for bookings, billing, staff tracking, customer portals and internal operations."),
+    ("Can the CRM send WhatsApp alerts?", "Yes. New website enquiries can alert you on WhatsApp instantly so you reply first."),
+    ("Is my business data safe?", "Each client's data is kept separate with secure logins and role-based access, hosted on reliable cloud infrastructure with backups."),
+]
+app = hero('App development &amp; CRM software in Tamil Nadu',
+           'Apps and CRM that make sure <span class="hl">no lead is lost</span>.',
+           'From a simple lead CRM to custom booking, billing and staff apps, BrandU builds software around how your business actually works.',
+           'BrandU is an app development and CRM company in Tamil Nadu. We provide a ready lead CRM for small businesses, included free with our Growth plan, and build custom web and mobile apps such as booking systems, billing tools, staff apps and customer portals.')
+app += f'''
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">BrandU lead CRM</h2>
+<div class="row">
+<div class="card sr"><h3>Every lead in one place</h3><p class="muted">Website, WhatsApp, call and Instagram enquiries land in one list with their source.</p></div>
+<div class="card sr"><h3>Follow-up reminders</h3><p class="muted">Set the next call date and get reminded, so warm leads don't go cold.</p></div>
+<div class="card sr"><h3>Pipeline at a glance</h3><p class="muted">New, contacted, quoted, won, lost. See where every deal stands.</p></div>
+<div class="card lime sr"><h3>WhatsApp alerts</h3><p>New website enquiries reach your phone instantly.</p></div>
+</div></div></section>
+<section class="sec dark"><div class="wrap">
+<h2 style="margin-bottom:32px">Custom apps we build</h2>
+<div class="row">{''.join(f'<div class="card plan"><h3 style="font-size:22px">{t}</h3><p class="muted">{d}</p></div>' for t, d in [('Booking &amp; appointments', 'For clinics, salons, studios and service teams.'), ('Billing &amp; quotations', 'Quotes, invoices and payment tracking in one app.'), ('Staff &amp; field service', 'Job assignment, attendance and service reports.'), ('Customer portals', 'Let customers track orders, AMC and service history.')])}</div>
+</div></section>
+{WHY}
+{audit_block('Tell us how you work. We will build around it.')}
+{faq_html(app_faqs, 'App development and CRM questions')}
+'''
+page('/app-development-crm/', 'App Development & CRM Software in Tamil Nadu | BrandU',
+     'Lead CRM for small businesses and custom app development in Tamil Nadu: booking, billing, staff and customer apps. CRM free with the BrandU Growth plan.',
+     app, [faq_schema(app_faqs), {"@type": "Service", "name": "App development and CRM software", "serviceType": "Software development", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": "Tamil Nadu"}],
+     [('/', 'Home'), ('/app-development-crm/', 'App development & CRM')], '/app-development-crm/')
+
+
+# ---------------- E-COMMERCE ----------------
+ec_faqs = [
+    ("How much does an e-commerce website cost in Tamil Nadu?", "It depends on the number of products, payment and shipping setup, and custom features. BrandU shares a fixed quote after a free call, with no hidden yearly platform fees for features you do not use."),
+    ("Which payment methods can my online store accept?", "UPI (GPay, PhonePe, Paytm), debit and credit cards, net banking, wallets and cash on delivery, through Indian payment gateways such as Razorpay or Cashfree."),
+    ("Do you use Shopify, WooCommerce or custom code?", "We recommend what fits your business. Shopify suits stores that want an all-in-one platform, WooCommerce suits WordPress users, and a custom-built store suits brands that want speed, full control and no monthly platform fee."),
+    ("Can you set up shipping across India?", "Yes. We integrate shipping partners such as Shiprocket or Delhivery for pincode checks, automatic shipping labels and order tracking for your customers."),
+    ("Will my products show on Google?", "Yes. We add product schema, SEO-friendly product and category pages, and connect Google Merchant Center so your products can appear in Google Shopping results."),
+    ("Can I manage products and orders myself?", "Yes. You get an easy dashboard to add products, change prices and stock, and manage orders, plus WhatsApp alerts for every new order."),
+    ("How long does it take to launch an online store?", "A standard online store with up to 50 products usually launches in 2 to 3 weeks once product photos and details are ready."),
+]
+ec = hero('E-commerce website development in Tamil Nadu',
+          'Online stores that turn visitors into <span class="hl">paid orders</span>.',
+          f'BrandU builds fast, mobile-first e-commerce websites for Tamil Nadu brands, shops and makers who want to sell across India, with UPI payments, shipping and WhatsApp order alerts built in.',
+          'BrandU is an e-commerce website development company in Tamil Nadu. We build online stores with UPI, card and cash-on-delivery payments, product and order management, shipping integration across India, WhatsApp order alerts, and product SEO so your products show on Google. Most stores launch in 2 to 3 weeks.')
+ec += f"""
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">Everything your online store needs</h2>
+<div class="row">
+{''.join(f'<div class="card sr"><h3>{t}</h3><p class="muted">{d}</p></div>' for t, d in [
+ ('Beautiful product pages', 'Large photos, variants like size and colour, reviews and clear prices that make people want to buy.'),
+ ('UPI &amp; card payments', 'GPay, PhonePe, Paytm, cards, net banking and COD through trusted Indian payment gateways.'),
+ ('Fast, simple checkout', 'Guest checkout, pincode check and saved addresses, built to cut abandoned carts on mobile.'),
+ ('Order &amp; stock dashboard', 'Add products, update stock and prices, and track every order from one easy screen.'),
+ ('Shipping across India', 'Shiprocket or Delhivery integration with auto labels, tracking links and delivery updates.'),
+ ('WhatsApp order alerts', 'Instant alerts for every new order, plus order updates your customers can receive on WhatsApp.'),
+ ('Discounts &amp; offers', 'Coupon codes, festival sales, free-shipping thresholds and combo offers.'),
+ ('GST-ready invoices', 'Automatic invoices with your GSTIN, HSN codes and tax breakup for every order.'),
+])}
+</div></div></section>
+
+<section class="sec dark"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 360px"><p class="eyebrow">E-commerce SEO</p><h2>Get your products found on Google and AI shopping answers.</h2>
+<p class="lead">A store nobody finds sells nothing. Every BrandU store ships with product SEO, so customers searching for what you sell can land on your product page.</p></div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+{''.join(f'<div class="okrow" style="border-color:#3A3A36"><span>{x}</span><b style="color:var(--lime)">✓</b></div>' for x in ['Product and category pages written for search', 'Product schema with price, stock and reviews', 'Google Merchant Center &amp; Google Shopping', 'Fast pages that pass Core Web Vitals', 'Clear product facts that AI assistants can quote'])}
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<h2 class="sr" style="margin-bottom:16px">Who we build online stores for</h2>
+<p class="lead sr" style="margin-bottom:32px">Tamil Nadu businesses ready to sell beyond their street.</p>
+<div class="row">{''.join(f'<div class="card sr" style="padding:22px 26px"><h3 style="font-size:22px">{x}</h3></div>' for x in ['Sarees &amp; fashion', 'Jewellery', 'Sweets, snacks &amp; food', 'Handicrafts &amp; home decor', 'Organic &amp; farm products', 'Electronics &amp; accessories', 'Beauty &amp; wellness', 'Books &amp; stationery'])}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">Shopify, WooCommerce or custom: which is right for you?</h2>
+<div class="row">
+<div class="card sr"><span class="tag">SHOPIFY</span><h3>All-in-one platform</h3><p class="muted">Quick to launch and easy to run. Monthly platform fee and app costs grow as you add features.</p></div>
+<div class="card sr"><span class="tag">WOOCOMMERCE</span><h3>WordPress-based</h3><p class="muted">Flexible and widely used. Needs regular updates and good hosting to stay fast and secure.</p></div>
+<div class="card lime sr"><span class="tag">CUSTOM BY BRANDU</span><h3>Built for your brand</h3><p>Fastest pages, full control, no monthly platform fee. Best for brands that want to grow without limits.</p></div>
+</div>
+<p class="muted sr" style="margin-top:16px">Not sure? We recommend the right option on a free call, based on your products, budget and growth plans.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="sr" style="margin-bottom:32px">How we launch your online store</h2>
+<div class="row">
+<div class="step sr"><b>01</b><h3>Plan</h3><p>Products, payments, shipping and the right platform, agreed on a free call.</p></div>
+<div class="step sr"><b>02</b><h3>Design</h3><p>Store design, home, category and product pages built around your brand.</p></div>
+<div class="step sr"><b>03</b><h3>Set up</h3><p>Products added, payment gateway and shipping connected, test orders placed.</p></div>
+<div class="step ink sr"><b>04</b><h3>Launch &amp; sell</h3><p>Go live, submit to Google, and start promoting. We train you to manage orders.</p></div>
+</div></div></section>
+{WHY}
+{audit_block('Ready to sell online? Get a free store plan.')}
+{faq_html(ec_faqs, 'E-commerce website questions')}
+"""
+page('/ecommerce-website-development/', 'E-commerce Website Development in Tamil Nadu | BrandU',
+     'E-commerce website development in Tamil Nadu: online stores with UPI, card and COD payments, shipping across India, WhatsApp order alerts and product SEO.',
+     ec, [faq_schema(ec_faqs), {"@type": "Service", "name": "E-commerce website development", "serviceType": "E-commerce website development", "provider": {"@id": DOMAIN + "/#org"}, "areaServed": ["Tamil Nadu", "India"]}],
+     [('/', 'Home'), ('/ecommerce-website-development/', 'E-commerce website development')], '/ecommerce-website-development/')
+
+# ---------------- FREE AUDIT ----------------
+audit = f'''
+<section class="sec"><div class="wrap"><div class="audit">
+<div><p class="eyebrow" style="color:var(--ink)">Free website &amp; SEO audit</p>
+<h1 style="font-size:clamp(40px,5.6vw,76px)">Find out what's costing you customers.</h1>
+<p style="margin-top:20px;font-size:17px;max-width:480px">Share your website or Google Maps link. Within 48 hours you get a free audit on WhatsApp covering your website, Google ranking, Google Maps listing and AI visibility, with the exact fixes.</p>
+<ul style="margin-top:24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:600"><li>✓ No cost, no obligation</li><li>✓ Website speed &amp; mobile check</li><li>✓ Google &amp; Maps visibility</li><li>✓ ChatGPT &amp; AI answer visibility</li></ul></div>
+<form class="form" id="audit-form">
+<label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Name"></label>
+<label>Business name<input name="business" type="text" autocomplete="organization" required placeholder="Business"></label>
+<label>Website or Google Maps link<input name="link" type="text" inputmode="url" placeholder="https://"></label>
+<label>Interested in<select name="service"><option>Website design</option><option>E-commerce website</option><option>SEO, AEO &amp; GEO</option><option>App development or CRM</option><option>Not sure yet</option></select></label>
+<label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" required placeholder="+91"></label>
+<button class="btn btn-ink" type="submit">Send on WhatsApp →</button>
+<p class="note">Opens WhatsApp with your details filled in. Prefer to call? <a data-tel href="#">Call us</a>.</p>
+</form>
+</div></div></section>
+'''
+page('/free-website-audit/', 'Free Website & SEO Audit for Your Business | BrandU',
+     'Get a free audit of your website, Google ranking, Google Maps listing and AI visibility in 48 hours on WhatsApp. For businesses across Tamil Nadu.',
+     audit, None, [('/', 'Home'), ('/free-website-audit/', 'Free website audit')], '/free-website-audit/')
+
+# ---------------- PRIVACY ----------------
+priv = '''
+<section class="sec"><div class="wrap prose">
+<h1 style="font-size:clamp(40px,5vw,64px)">Privacy policy</h1>
+<p style="margin-top:16px">Last updated: [DATE]</p>
+<h2>What we collect</h2><p>When you use our free audit form, we receive the details you choose to send us on WhatsApp: your name, business name, website or Google link, the service you are interested in and your phone number.</p>
+<h2>How we use it</h2><p>We use these details only to prepare your audit, reply to your enquiry and, if you become a client, deliver our services. We do not sell your data.</p>
+<h2>Analytics</h2><p>We may use privacy-friendly analytics to understand how visitors use this website. These do not identify you personally.</p>
+<h2>Your choices</h2><p>To have your details removed, message us on WhatsApp or email <a data-mail href="#">hello@brandyou.co.in</a>.</p>
+<h2>Contact</h2><p>BrandU (Brand You), Tamil Nadu, India.</p>
+</div></section>'''
+page('/privacy/', 'Privacy Policy | BrandU', 'How BrandU handles the details you share through our website and WhatsApp.', priv)
+
+# ---------------- 404 ----------------
+nf = '''<section class="sec"><div class="wrap" style="text-align:center"><h1>Page not found.</h1><p class="lead" style="margin:24px auto 0">The page you're looking for has moved or doesn't exist.</p><div class="ctas" style="justify-content:center"><a class="btn btn-ink" href="/">Go to home</a><a class="btn" href="/free-website-audit/">Get a free audit</a></div></div></section>'''
+page('/404.html', 'Page not found | BrandU', 'This page could not be found.', nf)
