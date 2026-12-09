@@ -196,6 +196,10 @@ a.card:hover .shot img{transform:scale(1.04)}
 .ftr nav a:hover{color:var(--lime)}
 .ftr .copy{margin-top:48px;font-size:13px;color:#8A8A82}
 
+/* desktop whatsapp button */
+.wafab{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 14px 34px rgba(14,14,16,.25);transition:transform .2s}
+.wafab:hover{transform:translateY(-3px)}
+
 /* mobile bar */
 .mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px;background:var(--ink);padding:8px;border-radius:999px;box-shadow:0 12px 32px rgba(14,14,16,.3)}
 .mbar a{text-align:center;text-decoration:none;padding:14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--paper)}
@@ -220,6 +224,7 @@ a.card:hover .shot img{transform:scale(1.04)}
   .mnav{display:block}
   .nav{gap:10px}
   .mbar{display:flex}
+  .wafab{display:none}
   body{padding-bottom:88px}
   .lead{font-size:17px}
   .b1{left:10px}.b2{right:10px}

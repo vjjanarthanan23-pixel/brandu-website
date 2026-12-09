@@ -116,6 +116,7 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 </div>
 <p class="copy">© 2026 BrandU · brandu.co.in · <a href="/privacy/" style="color:inherit">Privacy policy</a></p>
 </div></footer>
+<a class="wafab" data-wa href="https://wa.me/919941034335" aria-label="WhatsApp BrandU"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg><span>WhatsApp us</span></a>
 <div class="mbar"><a data-tel href="/free-website-audit/">Call</a><a data-wa href="/free-website-audit/">WhatsApp us</a></div>
 <script src="/assets/main.js?v={_ver('main.js')}" defer></script>
 </body>
@@ -126,11 +127,22 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
     open(target, 'w').write(html)
 
 
-def audit_block(h='Is your website losing you customers?'):
+SERVICES = ['Website design', 'E-commerce website', 'SEO, AEO & GEO', 'App development or CRM', 'Not sure yet']
+
+def audit_block(h='Is your website losing you customers?', service='Not sure yet'):
+    opts = ''.join(f'<option{" selected" if s == service else ""}>{s.replace("&", "&amp;")}</option>' for s in SERVICES)
     return f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="audit sr">
 <div><h2 style="font-size:clamp(36px,5vw,68px);letter-spacing:-.045em;line-height:.98">{h}</h2>
-<p style="margin-top:20px;font-size:17px;max-width:460px">Get a free audit of your website and Google listing on WhatsApp within 48 hours, with the exact fixes, whether you hire us or not.</p>
-<a class="btn btn-ink" style="margin-top:28px" href="/free-website-audit/">Get my free audit →</a></div>
+<p style="margin-top:20px;font-size:17px;max-width:460px">Leave your name and number. We'll WhatsApp you within a few hours with a free audit of your website and Google listing, whether you hire us or not.</p>
+<p style="margin-top:16px;font-weight:700">Prefer to talk? <a data-tel href="tel:+919941034335">Call +91 99410 34335</a></p></div>
+<form class="form lead-form" style="position:relative">
+<label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Name"></label>
+<label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" required placeholder="+91"></label>
+<label>Interested in<select name="service">{opts}</select></label>
+<input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+<button class="btn btn-ink" type="submit">Get my free audit →</button>
+<p class="note">Opens WhatsApp with your details. We never share your number.</p>
+</form>
 </div></div></section>'''
 
 

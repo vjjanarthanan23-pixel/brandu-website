@@ -163,7 +163,7 @@ wd += f'''
 <div class="step ink sr"><b>04</b><h3>Launch</h3><p>We connect your domain, submit to Google and hand over everything.</p></div>
 </div></div></section>
 {WHY}
-{audit_block('Get a website that brings customers.')}
+{audit_block('Get a website that brings customers.', 'Website design')}
 {faq_html(wd_faqs, 'Website design questions')}
 '''
 page('/website-design/', 'Website Design Company in Chennai | From ₹15,000 | BrandU',
@@ -197,7 +197,7 @@ seo += f'''
 {''.join(f'<div class="okrow" style="border-color:#3A3A36"><span>{x}</span><b style="color:var(--lime)">✓</b></div>' for x in ['New service or area pages written for search', 'Google Business Profile posts, photos and review replies', 'FAQ and answer content for AI assistants', 'Technical and speed checks', 'Ranking, call and enquiry report'])}
 </div></div></section>
 {WHY}
-{audit_block('See where you rank today. Free.')}
+{audit_block('See where you rank today. Free.', 'SEO, AEO & GEO')}
 {faq_html(seo_faqs, 'SEO, AEO and GEO questions')}
 '''
 page('/seo-aeo-geo/', 'SEO Company in Chennai | SEO, AEO & GEO Services | BrandU',
@@ -270,7 +270,7 @@ app += f'''
 </article>
 </div></section>
 {WHY}
-{audit_block('Tell us how you work. We will build around it.')}
+{audit_block('Tell us how you work. We will build around it.', 'App development or CRM')}
 {faq_html(app_faqs, 'App development and CRM questions')}
 '''
 page('/app-development-crm/', 'App Development & CRM Software Company in Chennai | BrandU',
@@ -341,7 +341,7 @@ ec += f"""
 <div class="step ink sr"><b>04</b><h3>Launch &amp; sell</h3><p>Go live, submit to Google, and start promoting. We train you to manage orders.</p></div>
 </div></div></section>
 {WHY}
-{audit_block('Ready to sell online? Get a free store plan.')}
+{audit_block('Ready to sell online? Get a free store plan.', 'E-commerce website')}
 {faq_html(ec_faqs, 'E-commerce website questions')}
 """
 page('/ecommerce-website-development/', 'E-commerce Website Development in Chennai | BrandU',
@@ -356,7 +356,7 @@ audit = f'''
 <h1 style="font-size:clamp(40px,5.6vw,76px)">Find out what's costing you customers.</h1>
 <p style="margin-top:20px;font-size:17px;max-width:480px">Share your website or Google Maps link. Within 48 hours you get a free audit on WhatsApp covering your website, Google ranking, Google Maps listing and AI visibility, with the exact fixes.</p>
 <ul style="margin-top:24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:600"><li>✓ No cost, no obligation</li><li>✓ Website speed &amp; mobile check</li><li>✓ Google &amp; Maps visibility</li><li>✓ ChatGPT &amp; AI answer visibility</li></ul></div>
-<form class="form" id="audit-form" style="position:relative">
+<form class="form lead-form" id="audit-form" style="position:relative">
 <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Name"></label>
 <label>Business name<input name="business" type="text" autocomplete="organization" required placeholder="Business"></label>
 <label>Website or Google Maps link<input name="link" type="text" inputmode="url" placeholder="https://"></label>
