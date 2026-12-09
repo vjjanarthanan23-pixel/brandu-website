@@ -54,6 +54,10 @@ def faq_html(faqs, title='Questions people ask'):
             f'<div class="faq">{items}</div></div></section>')
 
 
+import hashlib as _h
+def _ver(f):
+    return _h.sha1(open(_p.join(OUT, 'assets', f), 'rb').read()).hexdigest()[:8]
+
 def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
     canon = DOMAIN + path
     graph = [ORG, {"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "BrandU",
@@ -87,7 +91,7 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={_ver('style.css')}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -110,7 +114,7 @@ def page(path, title, desc, body, schema_extra=None, crumbs=None, current=None):
 <p class="copy">© 2026 BrandU · brandu.co.in · <a href="/privacy/" style="color:inherit">Privacy policy</a></p>
 </div></footer>
 <div class="mbar"><a data-tel href="/free-website-audit/">Call</a><a data-wa href="/free-website-audit/">WhatsApp us</a></div>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.js?v={_ver('main.js')}" defer></script>
 </body>
 </html>
 '''
