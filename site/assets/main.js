@@ -59,16 +59,26 @@ if (checks.length) {
   update();
 }
 
-// Audit form: send to WhatsApp (no backend needed)
+// Audit form: save the lead in the BrandU CRM, then open WhatsApp
 var form = document.getElementById('audit-form');
 if (form) {
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = new FormData(form);
+    var get = function (k) { return (d.get(k) || '').toString().trim(); };
     var lines = ['Hi BrandU, I would like a free website audit.'];
     [['name', 'Name'], ['business', 'Business'], ['link', 'Website / Google link'], ['service', 'Interested in'], ['phone', 'WhatsApp']].forEach(function (f) {
-      var v = (d.get(f[0]) || '').toString().trim(); if (v) lines.push(f[1] + ': ' + v);
+      var v = get(f[0]); if (v) lines.push(f[1] + ': ' + v);
     });
-    window.open('https://wa.me/' + BRANDU.whatsapp + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    // Open WhatsApp in the same tap (popup blockers need this), then save the lead in the background
+    var wa = window.open('https://wa.me/' + BRANDU.whatsapp + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    var payload = JSON.stringify({ name: get('name'), business: get('business'), link: get('link'), service: get('service'), phone: get('phone'), website_url: get('website_url'), source: 'website', page: location.pathname });
+    var done = function () {
+      var btn = form.querySelector('button[type=submit]');
+      if (btn) { btn.textContent = 'Thanks! We will reply on WhatsApp soon.'; btn.disabled = true; }
+      if (!wa) location.href = 'https://wa.me/' + BRANDU.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+    };
+    if (navigator.sendBeacon) { navigator.sendBeacon('/api/lead', new Blob([payload], { type: 'application/json' })); done(); }
+    else fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).finally(done);
   });
 }

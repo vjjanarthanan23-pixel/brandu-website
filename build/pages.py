@@ -356,12 +356,13 @@ audit = f'''
 <h1 style="font-size:clamp(40px,5.6vw,76px)">Find out what's costing you customers.</h1>
 <p style="margin-top:20px;font-size:17px;max-width:480px">Share your website or Google Maps link. Within 48 hours you get a free audit on WhatsApp covering your website, Google ranking, Google Maps listing and AI visibility, with the exact fixes.</p>
 <ul style="margin-top:24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:600"><li>✓ No cost, no obligation</li><li>✓ Website speed &amp; mobile check</li><li>✓ Google &amp; Maps visibility</li><li>✓ ChatGPT &amp; AI answer visibility</li></ul></div>
-<form class="form" id="audit-form">
+<form class="form" id="audit-form" style="position:relative">
 <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Name"></label>
 <label>Business name<input name="business" type="text" autocomplete="organization" required placeholder="Business"></label>
 <label>Website or Google Maps link<input name="link" type="text" inputmode="url" placeholder="https://"></label>
 <label>Interested in<select name="service"><option>Website design</option><option>E-commerce website</option><option>SEO, AEO &amp; GEO</option><option>App development or CRM</option><option>Not sure yet</option></select></label>
 <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" required placeholder="+91"></label>
+<input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
 <button class="btn btn-ink" type="submit">Send on WhatsApp →</button>
 <p class="note">Opens WhatsApp with your details filled in. Prefer to call? <a data-tel href="#">Call us</a>.</p>
 </form>

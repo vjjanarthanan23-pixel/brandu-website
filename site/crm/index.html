@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BrandU CRM</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0E10;--paper:#F4F3EF;--lime:#D4FF3A;--lime-d:#8FB31F;--muted:#5B5B55;--line:#DAD8D0;--h:'Bricolage Grotesque',system-ui,sans-serif;--b:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.03em}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:14px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #CFCDC4;border-radius:12px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--lime-d);outline-offset:1px;border-color:var(--ink)}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.hide{display:none!important}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login form{background:#fff;border-radius:28px;padding:32px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px rgba(14,14,16,.12)}
+.logo{font-family:var(--h);font-weight:800;font-size:26px;letter-spacing:-1px;display:flex;align-items:center}
+.logo i{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 38 V58 A20 20 0 0 0 70 58 V34' fill='none' stroke='%230E0E10' stroke-width='18'/%3E%3Cpath d='M49 36 L70 8 L91 36 Z' fill='%230E0E10'/%3E%3C/svg%3E") center/100% no-repeat;margin-left:3px}
+.err{color:#B42318;font-size:14px;min-height:20px}
+/* app */
+header{position:sticky;top:0;z-index:5;background:rgba(244,243,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .logo small{font-family:var(--b);font-size:12px;font-weight:700;letter-spacing:.1em;margin-left:10px;color:var(--muted)}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 100px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:#fff;border-radius:18px;padding:14px 16px;cursor:pointer;border:2px solid transparent;text-align:left}
+.stat b{display:block;font-family:var(--h);font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.stat.on{border-color:var(--ink)}
+.stat.due b{color:#B54708}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input{flex:1 1 220px;width:auto}
+.list{display:flex;flex-direction:column;gap:10px}
+.lead{background:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start}
+.lead h3{font-size:19px}
+.meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper)}
+.s-New{background:var(--lime)} .s-Contacted{background:#DCEBFF} .s-Audit\ sent{background:#EDE3FF} .s-Quoted{background:#FFE9C7} .s-Won{background:#CFF5D6} .s-Lost{background:#F2F2F0;color:#777}
+.late{color:#B54708;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.empty{text-align:center;color:var(--muted);padding:48px 16px;background:#fff;border-radius:20px}
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(14,14,16,.45);z-index:20;display:flex;justify-content:flex-end}
+.drawer{background:var(--paper);width:100%;max-width:460px;height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;animation:slide .25s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drawer h2{font-size:26px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 12px 30px rgba(14,14,16,.3)}
+@media (max-width:640px){.lead{grid-template-columns:1fr}.acts{justify-content:flex-start}.bar .logo small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" class="login hide">
+<form id="login-form">
+<div class="logo">Brand<i></i></div>
+<h1 style="font-size:28px">CRM sign in</h1>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="btn" type="submit">Sign in</button>
+<div class="err" id="login-err" role="alert"></div>
+</form>
+</section>
+
+<div id="app" class="hide">
+<header><div class="bar">
+<div class="logo">Brand<i></i><small>CRM</small></div>
+<div style="display:flex;gap:8px"><a class="btn ghost sm" href="/" target="_blank" rel="noopener">Website</a><button class="btn ghost sm" id="logout" type="button">Sign out</button></div>
+</div></header>
+<main>
+<h1 style="font-size:clamp(28px,4vw,40px);margin-bottom:4px">Leads</h1>
+<p style="color:var(--muted);margin:0 0 18px">Every website enquiry lands here automatically. Tap a lead to update it.</p>
+<div class="stats" id="stats"></div>
+<div class="tools">
+<input id="q" type="search" placeholder="Search name, business, phone…" aria-label="Search leads">
+<button class="btn ghost sm" id="refresh" type="button">Refresh</button>
+</div>
+<div class="list" id="list"></div>
+</main>
+<button class="btn lime fab" id="add" type="button">+ Add lead</button>
+</div>
+
+<div class="dim hide" id="dim">
+<form class="drawer" id="edit">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 id="ed-title">Lead</h2><button class="btn ghost sm" type="button" id="close">Close</button></div>
+<label>Name *<input name="name" required maxlength="120"></label>
+<div class="row"><label>Phone / WhatsApp<input name="phone" type="tel" maxlength="30"></label><label>Email<input name="email" type="email" maxlength="160"></label></div>
+<label>Business<input name="business" maxlength="160"></label>
+<label>Website / Google link<input name="link" maxlength="300"></label>
+<div class="row"><label>Interested in<select name="service"><option>Website design</option><option>E-commerce website</option><option>SEO, AEO &amp; GEO</option><option>App development or CRM</option><option>Not sure yet</option></select></label>
+<label>Source<select name="source"><option value="website">Website</option><option value="whatsapp">WhatsApp</option><option value="call">Call</option><option value="referral">Referral</option><option value="instagram">Instagram</option><option value="manual">Other</option></select></label></div>
+<div class="row"><label>Status<select name="status" id="ed-status"></select></label><label>Deal value (₹)<input name="value" type="number" min="0" step="500" inputmode="numeric"></label></div>
+<label>Next follow-up<input name="next_followup" type="date"></label>
+<label>Notes<textarea name="notes" rows="5" maxlength="4000" placeholder="What they need, what you promised, next step…"></textarea></label>
+<div class="acts" style="justify-content:flex-start" id="ed-contact"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+<button class="btn" type="submit" style="flex:1">Save</button>
+<button class="btn ghost" type="button" id="del">Delete</button>
+</div>
+<div class="err" id="ed-err" role="alert"></div>
+</form>
+</div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+let leads = [], statuses = ['New','Contacted','Audit sent','Quoted','Won','Lost'], filter = 'Open', editing = null;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
+const waNum = (p) => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; return d; };
+const fmtDate = (s) => { if (!s) return ''; const d = new Date(s.replace(' ', 'T') + (s.length > 10 ? 'Z' : '')); return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', ...opts });
+  if (r.status === 401 && path.startsWith('/api/admin')) { show('login'); throw new Error('auth'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok === false) throw new Error(j.error || 'Something went wrong');
+  return j;
+}
+function show(which) { $('#login').classList.toggle('hide', which !== 'login'); $('#app').classList.toggle('hide', which !== 'app'); }
+
+async function load() {
+  try { const j = await api('/api/admin/leads'); leads = j.leads; statuses = j.statuses; show('app'); render(); } catch (e) { if (e.message !== 'auth') alertBox(e.message); }
+}
+function alertBox(m) { $('#list').replaceChildren(el('div', { class: 'empty' }, m)); }
+
+function render() {
+  const t = today();
+  const open = leads.filter((l) => !['Won','Lost'].includes(l.status));
+  const due = open.filter((l) => l.next_followup && l.next_followup <= t);
+  const counts = { Open: open.length, Due: due.length };
+  statuses.forEach((s) => counts[s] = leads.filter((l) => l.status === s).length);
+  const tiles = [['Open','Open leads'],['Due','Follow-ups due'],...statuses.map((s) => [s, s])];
+  $('#stats').replaceChildren(...tiles.map(([k, label]) => el('button', { type: 'button', class: 'stat' + (filter === k ? ' on' : '') + (k === 'Due' ? ' due' : ''), onclick: () => { filter = k; render(); } }, el('b', {}, String(counts[k] || 0)), el('span', {}, label))));
+  const q = $('#q').value.trim().toLowerCase();
+  let rows = filter === 'Open' ? open : filter === 'Due' ? due : leads.filter((l) => l.status === filter);
+  if (q) rows = rows.filter((l) => [l.name, l.business, l.phone, l.email, l.notes].some((v) => (v || '').toLowerCase().includes(q)));
+  if (!rows.length) return $('#list').replaceChildren(el('div', { class: 'empty' }, leads.length ? 'No leads in this view.' : 'No leads yet. When someone fills the free audit form on the website, they appear here.'));
+  $('#list').replaceChildren(...rows.map((l) => {
+    const lateFU = l.next_followup && l.next_followup <= t && !['Won','Lost'].includes(l.status);
+    const meta = el('div', { class: 'meta' },
+      el('span', {}, l.business || '—'), l.service ? el('span', {}, l.service) : null, el('span', {}, 'Added ' + fmtDate(l.created_at) + ' · ' + (l.source || '')),
+      l.next_followup ? el('span', { class: lateFU ? 'late' : '' }, 'Follow-up ' + fmtDate(l.next_followup)) : null,
+      l.value ? el('span', {}, '₹' + Number(l.value).toLocaleString('en-IN')) : null);
+    const acts = el('div', { class: 'acts' });
+    if (l.phone) { acts.append(el('a', { class: 'btn lime sm', href: 'https://wa.me/' + waNum(l.phone), target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, 'WhatsApp'), el('a', { class: 'btn ghost sm', href: 'tel:' + l.phone, onclick: (e) => e.stopPropagation() }, 'Call')); }
+    acts.append(el('button', { type: 'button', class: 'btn sm', onclick: () => openEdit(l) }, 'Open'));
+    return el('article', { class: 'lead' },
+      el('div', {}, el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px' }, el('h3', {}, l.name), el('span', { class: 'pill s-' + l.status }, l.status)), meta,
+        l.link ? el('div', { class: 'meta', style: 'margin-top:4px' }, l.link) : null),
+      acts);
+  }));
+}
+
+function openEdit(l) {
+  editing = l ? l.id : null;
+  const f = $('#edit'); f.reset();
+  $('#ed-status').replaceChildren(...statuses.map((s) => el('option', {}, s)));
+  $('#ed-title').textContent = l ? l.name : 'New lead';
+  for (const k of ['name','phone','email','business','link','service','source','status','value','next_followup','notes']) if (l && l[k] != null) f.elements[k].value = l[k];
+  if (!l) f.elements.source.value = 'manual';
+  $('#del').classList.toggle('hide', !l);
+  const c = $('#ed-contact'); c.replaceChildren();
+  if (l && l.phone) c.append(el('a', { class: 'btn lime sm', href: 'https://wa.me/' + waNum(l.phone), target: '_blank', rel: 'noopener' }, 'WhatsApp ' + l.phone), el('a', { class: 'btn ghost sm', href: 'tel:' + l.phone }, 'Call'));
+  if (l && l.link && /^https?:\/\//.test(l.link)) c.append(el('a', { class: 'btn ghost sm', href: l.link, target: '_blank', rel: 'noopener' }, 'Open their link'));
+  $('#ed-err').textContent = '';
+  $('#dim').classList.remove('hide'); f.elements.name.focus();
+}
+function closeEdit() { $('#dim').classList.add('hide'); }
+
+$('#edit').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const data = Object.fromEntries(new FormData($('#edit')).entries());
+  try {
+    if (editing) await api('/api/admin/leads/' + editing, { method: 'PATCH', body: JSON.stringify(data) });
+    else await api('/api/admin/leads', { method: 'POST', body: JSON.stringify(data) });
+    closeEdit(); load();
+  } catch (e) { $('#ed-err').textContent = e.message; }
+});
+$('#del').addEventListener('click', async () => {
+  if ($('#del').dataset.sure !== '1') { $('#del').dataset.sure = '1'; $('#del').textContent = 'Tap again to delete'; setTimeout(() => { $('#del').dataset.sure = ''; $('#del').textContent = 'Delete'; }, 3000); return; }
+  try { await api('/api/admin/leads/' + editing, { method: 'DELETE' }); closeEdit(); load(); } catch (e) { $('#ed-err').textContent = e.message; }
+});
+$('#close').addEventListener('click', closeEdit);
+$('#dim').addEventListener('click', (e) => { if (e.target.id === 'dim') closeEdit(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEdit(); });
+$('#add').addEventListener('click', () => openEdit(null));
+$('#q').addEventListener('input', render);
+$('#refresh').addEventListener('click', load);
+$('#logout').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }); show('login'); });
+$('#login-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); $('#login-err').textContent = '';
+  try { await api('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); $('#pw').value = ''; load(); }
+  catch (e) { $('#login-err').textContent = e.message; }
+});
+load();
+}
+</script>
+</body>
+</html>

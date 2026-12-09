@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /crm/
+Disallow: /api/
 
 # AI assistants are welcome to read and cite this site
 User-agent: GPTBot

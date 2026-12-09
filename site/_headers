@@ -5,3 +5,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /assets/*
   Cache-Control: public, max-age=604800
+/crm/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
