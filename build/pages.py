@@ -389,3 +389,117 @@ page('/privacy/', 'Privacy Policy | BrandU', 'How BrandU handles the details you
 # ---------------- 404 ----------------
 nf = '''<section class="sec"><div class="wrap" style="text-align:center"><h1>Page not found.</h1><p class="lead" style="margin:24px auto 0">The page you're looking for has moved or doesn't exist.</p><div class="ctas" style="justify-content:center"><a class="btn btn-ink" href="/">Go to home</a><a class="btn" href="/free-website-audit/">Get a free audit</a></div></div></section>'''
 page('/404.html', 'Page not found | BrandU', 'This page could not be found.', nf)
+
+# ---------------- BLOG ----------------
+def article(slug, title, desc, h1, lead, body_html, faqs, date='2026-12-09'):
+    path = f'/blog/{slug}/'
+    html = f'''<article class="wrap" style="max-width:820px;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,7vw,88px)">
+<p class="eyebrow"><a href="/blog/" style="text-decoration:none">BrandU blog</a> · {date[8:10]} Dec 2026 · 6 min read</p>
+<h1 style="font-size:clamp(36px,5vw,64px)">{h1}</h1>
+<p class="lead">{lead}</p>
+<div class="prose post" style="margin-top:32px">{body_html}</div>
+</article>
+{audit_block('Want this done for your business?')}
+{faq_html(faqs, 'Quick answers')}'''
+    page(path, title, desc, html, [faq_schema(faqs), {"@type": "BlogPosting", "headline": h1, "description": desc, "datePublished": date, "dateModified": date,
+         "author": {"@id": DOMAIN + "/#org"}, "publisher": {"@id": DOMAIN + "/#org"}, "mainEntityOfPage": DOMAIN + path, "image": DOMAIN + "/assets/og.png", "inLanguage": "en-IN"}],
+         [('/', 'Home'), ('/blog/', 'Blog'), (path, h1)], '/blog/')
+    return (path, h1, lead)
+
+posts = []
+
+posts.append(article('website-cost-chennai',
+ 'Website Cost in Chennai (2026): What You Should Pay | BrandU',
+ 'How much does a business website cost in Chennai in 2026? What changes the price, what must be included, hidden costs to avoid, and BrandU pricing.',
+ 'How much does a website cost in Chennai in 2026?',
+ 'Short answer: a good 5-page business website for a Chennai small business costs from about ₹15,000 one-time with BrandU. The real question is what is included, and what you will keep paying for later.',
+ '''<h2>Quick answer</h2>
+<p>For a local business in Chennai, a custom 5-page website with mobile design, WhatsApp and call buttons, basic SEO and a Google Business Profile setup costs <b>₹15,000 one-time</b> with BrandU. Online stores, booking systems and CRMs cost more because they need payments, logins and a database.</p>
+<h2>What changes the price of a website</h2>
+<ul>
+<li><b>Number of pages.</b> A 5-page site (Home, About, Services, Work, Contact) covers most local businesses. Every extra service or area page adds writing and design time.</li>
+<li><b>Custom design vs template.</b> A template is cheaper but looks like thousands of other sites. A custom design matches your brand and is built around how your customers decide.</li>
+<li><b>Features.</b> Online payments (UPI, cards), booking calendars, customer logins, product catalogues and CRMs add real development work.</li>
+<li><b>Content.</b> If you already have photos and text, it is faster. If you need copywriting or a photo/video shoot, add that cost.</li>
+<li><b>SEO work.</b> A basic SEO setup is part of a good build. Ranking on Google for competitive searches is ongoing monthly work, priced separately.</li>
+</ul>
+<h2>What every business website must include</h2>
+<ul>
+<li>Fast loading on mobile data (most of your visitors are on phones)</li>
+<li>One-tap WhatsApp and call buttons on every page</li>
+<li>An enquiry form that saves leads, not just sends an email</li>
+<li>Page titles, descriptions and schema markup so Google and AI assistants understand your business</li>
+<li>HTTPS security and a domain registered in <b>your</b> name</li>
+<li>Google Business Profile setup, so you can appear on Google Maps</li>
+</ul>
+<h2>Hidden costs to ask about before you pay</h2>
+<ul>
+<li><b>Domain ownership.</b> If the agency registers the domain in their name, you do not own your website address. Always ask for it in your name.</li>
+<li><b>Yearly renewals.</b> Ask the renewal price for domain and hosting, not just the first-year price.</li>
+<li><b>Edit charges.</b> Some agencies charge for every small text or price change. Ask what is included.</li>
+<li><b>Lock-in.</b> Ask whether you get the full website files if you leave.</li>
+</ul>
+<h2>BrandU website pricing</h2>
+<ul>
+<li><b>Website: ₹15,000 one-time.</b> Custom 5-page website, Google Business Profile setup, WhatsApp and enquiry form, domain and hosting for the first year.</li>
+<li><b>Growth: ₹60,000 per year.</b> The website plus 12 months of SEO, AEO and GEO, area pages, monthly content, a lead CRM and a monthly report.</li>
+<li><b>E-commerce, apps and custom CRM:</b> quoted after a free call, based on your products and features.</li>
+</ul>
+<p>See the full details on our <a href="/website-design/">website design page</a> or <a href="/#pricing">pricing</a>.</p>''',
+ [("How much does a basic business website cost in Chennai?", "With BrandU, a custom 5-page business website costs ₹15,000 one-time, including mobile design, WhatsApp and call buttons, basic SEO, Google Business Profile setup, and domain and hosting for the first year."),
+  ("Is a ₹5,000 website worth it?", "Very cheap websites are usually templates with no SEO setup, slow loading and the domain in the agency's name. Check what is included and who owns the domain before you pay."),
+  ("How long does it take to build a website?", "Most BrandU business websites go live in 7 days once your logo, photos and service details are ready."),
+  ("Do I need to pay every year?", "The website itself is one-time. Domain and hosting renew yearly after the first year, and SEO is an optional monthly or yearly service.")]))
+
+posts.append(article('google-maps-top-3-chennai',
+ 'How to Rank in the Google Maps Top 3 in Chennai: Checklist | BrandU',
+ 'A practical checklist to get your Chennai business into the Google Maps top 3: Google Business Profile setup, reviews, photos, website signals and what to avoid.',
+ 'How to get your Chennai business into the Google Maps top 3',
+ 'Most customers who search "near me" call one of the first three businesses on Google Maps. Here is the practical checklist we use to get local businesses there.',
+ '''<h2>Quick answer</h2>
+<p>Google ranks Maps results on three things: <b>relevance</b> (does your profile match the search), <b>distance</b> (how close you are to the searcher) and <b>prominence</b> (reviews, activity and how well-known you are online). You cannot change your distance, so win on the other two.</p>
+<h2>1. Set up your Google Business Profile correctly</h2>
+<ul>
+<li>Use your <b>real business name</b> only. Adding keywords like "Best Interior Designer Chennai" to the name can get your profile suspended.</li>
+<li>Pick the most specific <b>primary category</b> (for example "Interior designer", not "Designer"), then add 2–4 secondary categories.</li>
+<li>Add your exact address, or hide it and set service areas if you visit customers.</li>
+<li>Add phone, website, opening hours and every service you offer, with a short description for each.</li>
+</ul>
+<h2>2. Get reviews every month</h2>
+<ul>
+<li>Ask every happy customer, the same day the job is done, with a direct review link on WhatsApp.</li>
+<li>Steady reviews every month beat a burst of 20 in one week.</li>
+<li>Reply to every review, good or bad, politely and within a few days.</li>
+<li>Never buy reviews or ask staff to post them. Google removes them and can suspend the profile.</li>
+</ul>
+<h2>3. Keep the profile active</h2>
+<ul>
+<li>Upload real photos of your work, team and shop front every month.</li>
+<li>Post an update or offer every week or two.</li>
+<li>Answer questions in the Q&amp;A section yourself.</li>
+</ul>
+<h2>4. Make your website back it up</h2>
+<ul>
+<li>Use the <b>same name, address and phone</b> on your website as on Google, character for character.</li>
+<li>Have a page for each main service, and pages for the areas you serve.</li>
+<li>Add LocalBusiness schema markup so Google can read your details.</li>
+<li>Make sure the site loads fast on mobile and has a tap-to-call button.</li>
+</ul>
+<h2>5. Get listed on trusted local directories</h2>
+<p>List your business with the same name, address and phone on Justdial, Sulekha, IndiaMART and your industry's directories. Consistent details across the web increase Google's trust in your profile.</p>
+<h2>How long does it take?</h2>
+<p>Profile fixes can show results in a few weeks. Competitive categories in busy areas usually take 2–4 months of steady reviews and activity.</p>
+<p>Want us to check your profile? Get a <a href="/free-website-audit/">free audit</a>, or see our <a href="/seo-aeo-geo/">SEO, AEO &amp; GEO services</a>.</p>''',
+ [("How do I get my business in the Google Maps top 3?", "Set up your Google Business Profile with the right category and services, collect genuine reviews every month, post photos and updates regularly, keep your name, address and phone the same everywhere, and back it with a fast website with service and area pages."),
+  ("Can I add keywords to my business name on Google?", "No. Your Google Business Profile name must match your real business name. Adding keywords can get the profile suspended."),
+  ("How many reviews do I need to rank?", "There is no fixed number. Aim to get a few genuine reviews every month and to have more recent reviews than the businesses currently in the top 3 for your search."),
+  ("Do I need a website to rank on Google Maps?", "You can appear without one, but a website with matching details, service pages and schema markup makes your profile stronger and turns more searches into calls.")]))
+
+blog_cards = ''.join(f'<a class="card sr" href="{p}"><span class="tag">ARTICLE</span><h3>{h}</h3><p class="muted">{l}</p><span class="more">Read →</span></a>' for p, h, l in posts)
+page('/blog/', 'Website, SEO & Google Maps Tips for Chennai Businesses | BrandU Blog',
+     'Practical guides on website costs, Google Maps ranking, SEO, AEO and GEO for small businesses in Chennai and Tamil Nadu.',
+     f'''<section class="wrap" style="padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,7vw,88px)">
+<p class="eyebrow">BrandU blog</p><h1 style="font-size:clamp(40px,6vw,80px)">Guides for getting more customers online</h1>
+<p class="lead">Straight answers on websites, Google Maps, SEO and AI search for Chennai and Tamil Nadu businesses.</p>
+<div class="row" style="margin-top:40px">{blog_cards}</div></section>''',
+     None, [('/', 'Home'), ('/blog/', 'Blog')], '/blog/')
