@@ -180,4 +180,5 @@ a.card:hover,.card.hov:hover{transform:translateY(-8px);box-shadow:0 24px 48px r
   .lead{font-size:17px}
   .b1{left:10px}.b2{right:10px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .sr{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Reduced motion: keep gentle fades, rotating word and bars; stop floating, pulsing and spinning */
+@media (prefers-reduced-motion:reduce){.fl,.spin,.dot,.map i{animation:none!important}.marquee div{animation-duration:60s}html{scroll-behavior:auto}}
