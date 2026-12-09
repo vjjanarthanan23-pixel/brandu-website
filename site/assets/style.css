@@ -63,7 +63,7 @@ a.card:hover,.card.hov:hover{transform:translateY(-8px);box-shadow:0 24px 48px r
 .pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:#5B8C00;animation:pulse 2s infinite}
 .rot{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom;background:var(--lime);padding:0 .16em;border-radius:.18em}
-.rot span{display:flex;flex-direction:column;animation:words 7.5s cubic-bezier(.7,0,.2,1) infinite}
+.rot span{display:flex;flex-direction:column}.rot.go span{animation:words 7.5s cubic-bezier(.7,0,.2,1) infinite}
 .rot span i{font-style:normal;height:1.1em}
 .dash{background:var(--ink);color:var(--paper);border-radius:28px;padding:28px}
 .dash small{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}

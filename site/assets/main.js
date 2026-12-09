@@ -18,6 +18,14 @@ document.querySelectorAll('[data-wa]').forEach(function (a) {
 document.querySelectorAll('[data-tel]').forEach(function (a) { a.href = 'tel:' + BRANDU.phone; });
 document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = 'mailto:' + BRANDU.email; a.textContent = BRANDU.email; });
 
+// Rotating hero word (extra words added by script so the H1 reads cleanly for Google and AI)
+var rot = document.querySelector('.rot');
+if (rot) {
+  var inner = rot.querySelector('span');
+  ['enquiries.', 'bookings.', 'customers.'].forEach(function (w) { var i = document.createElement('i'); i.textContent = w; i.setAttribute('aria-hidden', 'true'); inner.appendChild(i); });
+  rot.classList.add('go');
+}
+
 // Scroll reveal
 var srEls = document.querySelectorAll('.sr');
 if ('IntersectionObserver' in window) {

@@ -2,7 +2,8 @@
 """Builds the BrandU static site into /home/claude/site."""
 import json, os
 
-OUT = '/home/claude/site'
+import os.path as _p
+OUT = _p.join(_p.dirname(_p.dirname(_p.abspath(__file__))), 'site')
 DOMAIN = 'https://brandyou.co.in'
 CITIES = 'Chennai, Coimbatore, Madurai, Trichy, Salem, Tirunelveli, Erode and Tiruppur'
 
@@ -139,5 +140,5 @@ def hero(eyebrow, h1, lead, quick, ctas=None):
 </section>'''
 
 
-exec(open('/home/claude/build/pages.py').read())
+exec(open(_p.join(_p.dirname(_p.abspath(__file__)), 'pages.py')).read())
 print('built')
