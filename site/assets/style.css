@@ -150,6 +150,22 @@ a.card:hover .shot img{transform:scale(1.04)}
 .okrow{display:flex;justify-content:space-between;padding:16px 20px;border:1px solid var(--line);border-radius:14px;font-weight:500}
 .okrow b{color:#3E6B00}
 
+/* case studies */
+.cs{background:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:28px;margin-bottom:24px}
+.cs-head{max-width:760px;display:flex;flex-direction:column;gap:12px}
+.cs-head h3{font-size:clamp(26px,3vw,40px)}
+.cs-shot{margin:0;flex:1 1 360px;min-width:0}
+.cs-shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(14,14,16,.12)}
+.cs-shot figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.cs-phone{flex:0 1 260px}
+.cs-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;counter-reset:f;flex:1 1 360px}
+.flow li{flex:1 1 170px;min-width:0;background:var(--paper);border-radius:18px;padding:18px;counter-increment:f;display:flex;flex-direction:column;gap:6px;position:relative}
+.flow li::before{content:counter(f,decimal-leading-zero);font-family:var(--h);font-weight:800;font-size:28px;color:var(--lime-d);line-height:1}
+.flow b{font-family:var(--h);font-size:18px}
+.flow span{font-size:14px;color:var(--muted)}
+.cs-points{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:600;font-size:15px}
+
 /* prose (privacy) */
 .prose{max-width:760px}
 .prose h2{font-size:28px;margin:40px 0 12px}

@@ -230,6 +230,45 @@ app += f'''
 <h2 style="margin-bottom:32px">Custom apps we build</h2>
 <div class="row">{''.join(f'<div class="card plan"><h3 style="font-size:22px">{t}</h3><p class="muted">{d}</p></div>' for t, d in [('Booking &amp; appointments', 'For clinics, salons, studios and service teams.'), ('Billing &amp; quotations', 'Quotes, invoices and payment tracking in one app.'), ('Staff &amp; field service', 'Job assignment, attendance and service reports.'), ('Customer portals', 'Let customers track orders, AMC and service history.')])}</div>
 </div></section>
+
+<section class="sec" id="case-studies" style="padding-top:0"><div class="wrap">
+<p class="eyebrow sr">Case studies</p>
+<h2 class="sr" style="max-width:860px;margin-bottom:16px">CRMs and booking apps we built and run every day</h2>
+<p class="lead sr" style="margin-bottom:40px">We don't just sell CRMs. Our own businesses run on them. Client names and figures are blurred to protect their privacy.</p>
+
+<article class="cs sr">
+<div class="cs-head"><span class="tag">CASE STUDY 01 · PHOTOGRAPHY PLATFORM</span><h3>MyShoot: from enquiry to booked shoot, online</h3>
+<p class="muted">MyShoot is a photographer booking platform in Chennai and Tamil Nadu. Bookings used to be handled on calls and WhatsApp, with leads tracked in Excel. We built a customer booking app and a CRM that work as one system.</p></div>
+<figure class="cs-shot"><img src="/assets/work/myshoot-booking-app.webp" width="1010" height="672" loading="lazy" alt="MyShoot booking app home: pick your event, date and location to see the shoot price"><figcaption>book.myshoot.in: customers pick event, date and area and see the price instantly.</figcaption></figure>
+<ol class="flow">
+<li><b>Enquiry</b><span>From the website, booking app, WhatsApp or calls, logged in the CRM.</span></li>
+<li><b>Quotation link</b><span>The team sends a quotation link the client opens on their phone.</span></li>
+<li><b>Accept &amp; sign</b><span>The client accepts and signs online, then fills the booking form on the same page.</span></li>
+<li><b>Advance payment</b><span>The booking is confirmed with an online advance (30% for event shoots).</span></li>
+<li><b>Shoot &amp; delivery</b><span>Post-production is tracked stage by stage until photos are delivered.</span></li>
+</ol>
+<div class="cs-grid">
+<figure class="cs-shot"><img src="/assets/work/myshoot-crm-pipeline.webp" width="1280" height="592" loading="lazy" alt="MyShoot CRM sales pipeline with stages Contacted, Consultation, Quotation, Negotiation, Won and Lost"><figcaption>CRM pipeline: every prospect moves from Contacted to Won, with follow-up alerts and one-tap call or WhatsApp.</figcaption></figure>
+<figure class="cs-shot cs-phone"><img src="/assets/work/myshoot-app-offer.webp" width="329" height="534" loading="lazy" alt="MyShoot app welcome offer that unlocks a discount when the app is installed"><figcaption>An in-app offer that rewards installing the app.</figcaption></figure>
+</div>
+<ul class="cs-points"><li>✓ Booking app that installs like a real app</li><li>✓ Sales pipeline with follow-up reminders</li><li>✓ Quotation, e-sign and booking form in one link</li><li>✓ Post-production tracker: files → selection → editing → review → delivery</li></ul>
+</article>
+
+<article class="cs sr">
+<div class="cs-head"><span class="tag">CASE STUDY 02 · HOME AUTOMATION &amp; INTERIORS</span><h3>Janush CRM: leads, quotations and GST billing in one workspace</h3>
+<p class="muted">Janush Automation sells home automation, security and interior projects in Chennai. Each project needs a site study, a detailed quotation and GST-correct invoices. We built a private CRM for the company's whole sales and billing cycle.</p></div>
+<div class="cs-grid">
+<figure class="cs-shot"><img src="/assets/work/janush-crm-login.webp" width="620" height="560" loading="lazy" alt="Janush CRM secure sign-in screen"><figcaption>A secure team workspace with individual logins.</figcaption></figure>
+<ol class="flow">
+<li><b>Lead</b><span>Every enquiry captured with source, site and requirement.</span></li>
+<li><b>Site study</b><span>The client's electrical plan and room details are recorded against the lead.</span></li>
+<li><b>Quotation</b><span>Itemised quotations, labelled by project type (automation, interiors and more).</span></li>
+<li><b>Invoice</b><span>GST invoices in one continuous financial-year series.</span></li>
+<li><b>Payments &amp; accounts</b><span>Payments and dues tracked per client and per year.</span></li>
+</ol>
+</div>
+</article>
+</div></section>
 {WHY}
 {audit_block('Tell us how you work. We will build around it.')}
 {faq_html(app_faqs, 'App development and CRM questions')}
