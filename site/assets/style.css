@@ -160,6 +160,7 @@ a.card:hover .shot img{transform:scale(1.04)}
 .cs-phone{flex:0 1 260px}
 .cs-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;counter-reset:f;flex:1 1 360px}
+.cs>.flow{flex:none}
 .flow li{flex:1 1 170px;min-width:0;background:var(--paper);border-radius:18px;padding:18px;counter-increment:f;display:flex;flex-direction:column;gap:6px;position:relative}
 .flow li::before{content:counter(f,decimal-leading-zero);font-family:var(--h);font-weight:800;font-size:28px;color:var(--lime-d);line-height:1}
 .flow b{font-family:var(--h);font-size:18px}
